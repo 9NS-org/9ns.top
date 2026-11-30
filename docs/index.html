@@ -43,10 +43,12 @@
     <a href="#rules">Rules</a>
     <a href="#pools-and-relays">Pools and Relays</a>
     <a href="#dns-servers-import">DNS Servers Import</a>
+    <a href="#forward-proxy">Local Forward Proxy</a>
     <a href="#configuration-files-and-logs">Configuration Files and Logs</a>
     <a href="#windows-service-mode">Windows Service Mode</a>
     <a href="#kernel-driver">Kernel DNS Guard Driver</a>
     <a href="#building-from-source">Building from Source</a>
+    <a href="#release-notes">Version 1.1.0</a>
   </nav>
 </aside>
 
@@ -160,7 +162,7 @@
 </div>
 <p>
   9NS runs on 64-bit editions of Windows 10 and Windows 11. Download the
-  <code>9NS-Setup-1.0.0.exe</code> installer (or the portable
+  <code>9NS-Setup-1.1.0.exe</code> installer (or the portable
   <code>9ns-windows-x64.zip</code>) from the
   <a href="https://github.com/amini8/9ns/releases">GitHub Releases</a> page.
 </p>
@@ -172,10 +174,38 @@
   <code>start-app.bat</code> or <code>9ns.exe</code>.
 </p>
 <p>
-  To uninstall, use <em>Apps &amp; features</em> in Windows Settings, or run
-  <code>uninstall.bat</code> from the installation folder. The uninstaller stops and
-  removes the Windows service and the kernel driver, deletes shortcuts and registry
-  entries, and removes the installation directory.
+  The installer also runs unattended from an elevated prompt. <code>/silent</code> requires
+  <code>/acceptlicense</code> only for installation and never launches the app, and it
+  never bypasses UAC:
+</p>
+<pre><code>9NS-Setup-1.1.0.exe /silent /acceptlicense /service=yes /driver=no /desktop=no /startmenu=yes</code></pre>
+<p>
+  Supported switches are <code>/silent</code>, <code>/acceptlicense</code>,
+  <code>/dir=&lt;folder&gt;</code>, <code>/log=&lt;file&gt;</code>,
+  <code>/desktop</code>, <code>/startmenu</code>, <code>/service</code>,
+  <code>/driver</code>, <code>/launch</code>, <code>/uninstall</code>,
+  <code>/repair</code>, <code>/keepdata</code> and <code>/help</code>. Exit codes are
+  <code>0</code> success, <code>1</code> installation or log failure, <code>2</code>
+  invalid command line, <code>3</code> pre-install check failed, <code>4</code> installed
+  with integration warnings, and <code>1602</code> cancelled. Code <code>4</code> means
+  the log must be read - it does not mean the service or driver was installed.
+</p>
+<p>
+  To uninstall, use <em>Installed apps</em> in Windows Settings, or run
+  <code>uninstall.exe /uninstall</code> from the installation folder. The uninstaller
+  requests administrator rights, stops the app and service, waits for the watchdog,
+  restores adapter DNS, removes the driver service, shortcuts and manifest-owned files,
+  and deletes the entry only after files are gone. Settings, logs and the DNS backup in
+  <code>%ProgramData%\9NS</code> are <strong>kept by default</strong>;
+  <code>/keepdata=no</code> removes only the known runtime files. A failed file removal
+  keeps the entry so the removal can be retried. <code>uninstall.bat</code> remains an
+  emergency fallback only: it does not restore adapter DNS.
+</p>
+<p>
+  <code>uninstall.exe /repair</code> (optionally with <code>/silent</code>) stops the
+  installed processes, restores adapter DNS and re-extracts the bundled payload from the
+  recovery manifest. Your settings and unknown files are untouched, and this is not a
+  factory reset or an upgrade to a newer version.
 </p>
 <div class="note">
   Administrator rights are required at runtime: 9NS binds local port 53 and changes
@@ -228,8 +258,8 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   default target, with inline reachability tests.</li>
   <li><strong>Rules</strong> - the routing and blocking engine, evaluated top to bottom
   with the first match winning.</li>
-  <li><strong>Settings</strong> - listener and cache, security, background operation and
-  logging.</li>
+  <li><strong>Settings</strong> - listener and cache, security, background operation,
+  logging, and the optional local forwarding proxy.</li>
   <li><strong>System Log</strong> - the diagnostics output.</li>
 </ul>
 <p>
@@ -349,6 +379,52 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   groups the selected servers into a ready-to-use pool.
 </p>
 
+<h2 id="forward-proxy">Local Forward Proxy</h2>
+<p>
+  Settings &rsaquo; <em>Local Forward Proxy</em> turns 9NS into a loopback proxy for
+  applications that speak SOCKS or HTTP instead of DNS. It is off by default and works in
+  both desktop and service mode; enable it, set a port, save, and restart the engine.
+  SOCKS5, SOCKS4/4a and HTTP CONNECT share one auto-detecting TCP port, and the listener
+  is always loopback-only (<code>127.0.0.1</code>, plus <code>::1</code> when available).
+  If the port is already in use the event is logged and DNS keeps running.
+</p>
+<ul>
+  <li>Point applications at <code>127.0.0.1:1080</code> or the configured port.</li>
+  <li>Use SOCKS5 remote hostname resolution (often called <code>socks5h</code>) or SOCKS4a
+  so names reach 9NS. Hostname lookups then use your existing rules, cache, pools and
+  DNSSEC validation, and they appear in the Query Log.</li>
+  <li>Block rules refuse the connection; <code>local</code> rules substitute the static
+  address. Connection outcomes are written to the System Log. <code>bypass</code> does not
+  bypass DNS resolution for forwarding targets.</li>
+  <li>Numeric targets cannot recover a hostname that the client already resolved, so
+  hostname rules require remote resolution.</li>
+  <li>Optional username and password authentication works with SOCKS5 and HTTP Basic and
+  must be set as a pair. SOCKS4/4a is refused when authentication is enabled because it
+  cannot carry a password. Credentials live in the protected config file, not encrypted
+  separately.</li>
+  <li>Only TCP CONNECT is supported - no SOCKS BIND, UDP ASSOCIATE or ordinary HTTP
+  forwarding. Connections are capped at 128 with a 120-second idle timeout, and changes
+  apply at the next engine start.</li>
+</ul>
+<p>
+  The separate <code>upstream_proxy</code> config block is a different feature: it routes
+  the DNS transports themselves through an HTTP CONNECT or SOCKS5 proxy. Port
+  <code>0</code> selects <code>1080</code> for SOCKS5 or <code>8080</code> for HTTP.
+  DoH and ODoH use WinHTTP and therefore need an HTTP proxy, not SOCKS5; bootstrap-IP
+  pinning is skipped in that mode because the proxy reaches the target. Plain DNS switches
+  to TCP when proxying and DoT uses a tunnel. Unsupported combinations are rejected at load
+  instead of silently falling back to direct DNS - DoQ and UDP-only DNSCrypt cannot
+  traverse an upstream proxy.
+</p>
+<pre><code>{
+  "upstream_proxy": {
+    "enabled": true,
+    "type": "http",
+    "address": "proxy.example.net",
+    "port": 8080
+  }
+}</code></pre>
+
 <h2 id="configuration-files-and-logs">Configuration Files and Logs</h2>
 <p>
   9NS is configured through a single human-readable JSON file. It lives in a
@@ -361,7 +437,9 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   <a href="https://github.com/amini8/9ns/blob/master/src/config/config.example.json"><code>src/config/config.example.json</code></a>
   and by the <em>Configuration Reference</em> in the README. The top-level keys control the
   listen port, cache sizes and TTL bounds, system DNS integration, leak prevention,
-  DNSSEC validation, autostart and logging; <code>upstreams</code>, <code>pools</code> and
+  DNSSEC validation, autostart and logging; the optional <code>forward_proxy</code> and
+  <code>upstream_proxy</code> blocks stay disabled unless you add them, so omitting them
+  preserves the DNS-only behavior. <code>upstreams</code>, <code>pools</code> and
   <code>rules</code> arrays hold the routing configuration. Invalid values are rejected at
   load with an error naming the offending entry.
 </p>
@@ -380,13 +458,20 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
 </p>
 <pre><code>9ns.exe --install-service
 9ns.exe --uninstall-service
-9ns.exe --service</code></pre>
+9ns.exe --service
+9ns.exe --restore-dns</code></pre>
 <p>
   The setup installer can register the service for you (option
   <em>Install as background Windows Service</em>), or you can run the commands above from
   an elevated prompt. The service reads the same <code>config.json</code> from
   <code>%ProgramData%\9NS</code>. Build and test the configuration in regular
   desktop mode first; the service picks it up at its next start.
+</p>
+<p>
+  <code>--restore-dns</code> puts the original adapter DNS settings back without starting
+  the engine - useful before removing an old installation or after an abnormal exit.
+  Service command-line operations also accept <code>--quiet</code> to suppress modal
+  dialogs, which is what the installer and uninstaller use during teardown.
 </p>
 
 <h2 id="kernel-driver">Kernel DNS Guard Driver</h2>
@@ -435,6 +520,22 @@ python scripts/create_setup.py</code></pre>
   Pushing a <code>v*</code> tag builds everything on GitHub Actions and publishes a
   GitHub Release with both artifacts attached.
 </p>
+
+<h2 id="release-notes">Version 1.1.0</h2>
+<ul>
+  <li>The setup program gained real <code>/uninstall</code> and <code>/repair</code>
+  modes, replacing the generated <code>uninstall.bat</code> shortcut. Teardown now closes
+  the app, stops and deletes the service, waits for the watchdog, restores adapter DNS and
+  clears the leak policy before removing the driver, shortcuts and manifest-owned files.</li>
+  <li>A new loopback forwarding proxy serves SOCKS5, SOCKS4a and HTTP CONNECT on one port
+  and resolves hostnames through the existing rules, cache, pools and DNSSEC pipeline.</li>
+  <li>An optional <code>upstream_proxy</code> block routes DoH, DoT, ODoH, DNSCrypt and
+  plain-DNS transports through an HTTP CONNECT or SOCKS5 proxy.</li>
+  <li>Service mode gained <code>--restore-dns</code> and <code>--quiet</code>, and
+  teardown now stops the service before deleting it.</li>
+  <li>The version is a single point of truth, so the tag, installer, MSI and asset names
+  agree; release notes are no longer auto-generated over a hand-written body.</li>
+</ul>
 
 <div class="docs-license">
   <p>
