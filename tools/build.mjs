@@ -3,19 +3,28 @@ import { dirname, join, parse, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const siteRoot = fileURLToPath(new URL('../', import.meta.url));
-export const repoRoot = resolve(siteRoot, '..');
+export const repoRoot = siteRoot;
 export const outputRoot = resolve(siteRoot, 'dist');
 export const publicFiles = Object.freeze([
-  ['doc/index.html', 'index.html'],
-  ['doc/pricing/index.html', 'pricing/index.html'],
-  ['doc/404.html', '404.html'],
-  ['doc/assets/site.css', 'assets/site.css'],
-  ['doc/assets/dns-9ns.jpg', 'assets/dns-9ns.jpg'],
-  ['doc/assets/batman.gif', 'assets/batman.gif'],
-  ['doc/robots.txt', 'robots.txt'],
-  ['doc/sitemap.xml', 'sitemap.xml'],
-  ['doc/docs/index.html', 'docs/index.html'],
-  ['src/resources/9ns-nodes.svg', 'assets/9ns-nodes.svg'],
+  ['index.html', 'index.html'],
+  ['pricing/index.html', 'pricing/index.html'],
+  ['404.html', '404.html'],
+  ['assets/site.css', 'assets/site.css'],
+  ['assets/dns-9ns.jpg', 'assets/dns-9ns.jpg'],
+  ['assets/batman.gif', 'assets/batman.gif'],
+  ['screenshot/Main.jpg', 'screenshot/Main.jpg'],
+  ['screenshot/First Start Wizard.jpg', 'screenshot/First Start Wizard.jpg'],
+  ['screenshot/Add DNS Server.jpg', 'screenshot/Add DNS Server.jpg'],
+  ['screenshot/Add DNS Server Poll.jpg', 'screenshot/Add DNS Server Poll.jpg'],
+  ['screenshot/Public Resolver and Realy.jpg', 'screenshot/Public Resolver and Realy.jpg'],
+  ['screenshot/Setting.jpg', 'screenshot/Setting.jpg'],
+  ['screenshot/DNS Query Inspector.png', 'screenshot/DNS Query Inspector.png'],
+  ['screenshot/DNS Query Inspector HEX.png', 'screenshot/DNS Query Inspector HEX.png'],
+  ['robots.txt', 'robots.txt'],
+  ['sitemap.xml', 'sitemap.xml'],
+  ['docs/index.html', 'docs/index.html'],
+  ['screenshots/index.html', 'screenshots/index.html'],
+  ['assets/9ns-nodes.svg', 'assets/9ns-nodes.svg'],
 ]);
 
 export async function rejectSymlinkPath(path, allowMissing = false) {
@@ -53,7 +62,7 @@ export async function listOutput(path = outputRoot, prefix = '') {
 
 export async function build() {
   if (dirname(outputRoot) !== resolve(siteRoot) || relative(siteRoot, outputRoot) !== 'dist'
-      || relative(repoRoot, outputRoot) !== join('doc', 'dist')) {
+      || relative(repoRoot, outputRoot) !== 'dist') {
     throw new Error('Refusing unsafe output target: ' + outputRoot);
   }
   await rejectSymlinkPath(outputRoot, true);

@@ -1,0 +1,394 @@
+<div class="docs-layout container">
+<aside class="docs-sidebar" aria-label="{{docs.attr.0001}}">
+  <p class="nav-group" id="use-cases-nav">{{docs.text.0001}}</p>
+  <nav aria-labelledby="use-cases-nav">
+    <a href="#prevent-dns-leak">{{docs.text.0002}}</a>
+    <a href="#dnssec-made-easy">{{docs.text.0003}}</a>
+    <a href="#dns-and-multiple-interfaces">{{docs.text.0004}}</a>
+  </nav>
+  <p class="nav-group" id="documentation-nav">{{docs.text.0005}}</p>
+  <nav aria-labelledby="documentation-nav">
+    <a href="#introduction">{{docs.text.0006}}</a>
+    <a href="#installation">{{docs.text.0007}}</a>
+    <a href="#quick-start">{{docs.text.0008}}</a>
+    <a href="#main-window">{{docs.text.0009}}</a>
+    <a href="/screenshots/">{{site.nav.screenshots}}</a>
+    <a href="#dns-servers">{{docs.text.0010}}</a>
+    <a href="#rules">{{docs.text.0011}}</a>
+    <a href="#pools-and-relays">{{docs.text.0012}}</a>
+    <a href="#dns-servers-import">{{docs.text.0013}}</a>
+    <a href="#forward-proxy">{{docs.text.0014}}</a>
+    <a href="#configuration-files-and-logs">{{docs.text.0015}}</a>
+    <a href="#windows-service-mode">{{docs.text.0016}}</a>
+    <a href="#kernel-driver">{{docs.text.0017}}</a>
+    <a href="#building-from-source">{{docs.text.0018}}</a>
+    <a href="#release-notes">{{docs.text.0019}}</a>
+    <a href="#installer-defaults">{{docs.text.0348}}</a>
+    <a href="#removal-and-repair">{{docs.text.0352}}</a>
+  </nav>
+</aside>
+
+<main class="docs-content" id="main" tabindex="-1">
+
+<p class="eyebrow">{{docs.text.0020}}</p>
+<h1>{{docs.text.0021}}</h1>
+<p class="subtitle">{{docs.text.0022}}</p>
+
+<details class="docs-mobile-toc">
+  <summary>{{docs.attr.0001}}</summary>
+  <nav aria-label="{{docs.attr.0001}}">
+    <p class="nav-group">{{docs.text.0001}}</p>
+    <a href="#prevent-dns-leak">{{docs.text.0002}}</a>
+    <a href="#dnssec-made-easy">{{docs.text.0003}}</a>
+    <a href="#dns-and-multiple-interfaces">{{docs.text.0004}}</a>
+    <p class="nav-group">{{docs.text.0005}}</p>
+    <a href="#introduction">{{docs.text.0006}}</a>
+    <a href="#installation">{{docs.text.0007}}</a>
+    <a href="#quick-start">{{docs.text.0008}}</a>
+    <a href="#main-window">{{docs.text.0009}}</a>
+    <a href="/screenshots/">{{site.nav.screenshots}}</a>
+    <a href="#dns-servers">{{docs.text.0010}}</a>
+    <a href="#rules">{{docs.text.0011}}</a>
+    <a href="#pools-and-relays">{{docs.text.0012}}</a>
+    <a href="#dns-servers-import">{{docs.text.0013}}</a>
+    <a href="#forward-proxy">{{docs.text.0014}}</a>
+    <a href="#configuration-files-and-logs">{{docs.text.0015}}</a>
+    <a href="#windows-service-mode">{{docs.text.0016}}</a>
+    <a href="#kernel-driver">{{docs.text.0017}}</a>
+    <a href="#building-from-source">{{docs.text.0018}}</a>
+    <a href="#release-notes">{{docs.text.0019}}</a>
+    <a href="#installer-defaults">{{docs.text.0348}}</a>
+    <a href="#removal-and-repair">{{docs.text.0352}}</a>
+  </nav>
+</details>
+
+<!-- ================================================================ -->
+<h2 id="use-cases">{{docs.text.0023}}</h2>
+
+<h3 id="prevent-dns-leak">{{docs.text.0024}}</h3>
+<p>
+  {{docs.text.0025}}
+</p>
+<ul>
+  <li><strong>{{docs.text.0026}}</strong> {{docs.text.0027}} <code>{{docs.fixed.0001}}</code> {{docs.text.0028}}<code>{{docs.fixed.0002}}</code> {{docs.text.0029}} <code>{{docs.fixed.0003}}</code>{{docs.text.0030}}</li>
+  <li><strong>{{docs.text.0031}}</strong> {{docs.text.0032}} <code>{{docs.fixed.0004}}</code>
+  {{docs.text.0033}} <code>{{docs.fixed.0005}}</code> {{docs.text.0034}}</li>
+  <li><strong>{{docs.text.0035}}</strong> {{docs.text.0036}} <a href="#kernel-driver">{{docs.text.0037}}</a> {{docs.text.0038}} <code>{{docs.fixed.0006}}</code> {{docs.text.0039}}</li>
+</ul>
+<p>
+  {{docs.text.0040}}
+</p>
+
+<h3 id="dnssec-made-easy">{{docs.text.0041}}</h3>
+<p>
+  {{docs.text.0042}} <code>{{docs.fixed.0007}}</code> {{docs.text.0043}}
+</p>
+<ul>
+  <li>{{docs.text.0044}}<strong>{{docs.text.0045}}</strong>{{docs.text.0046}}</li>
+  <li><strong>{{docs.text.0047}}</strong> {{docs.text.0048}}</li>
+  <li>{{docs.text.0049}} <code>{{docs.fixed.0008}}</code>{{docs.text.0050}} <code>{{docs.fixed.0009}}</code>{{docs.text.0051}}
+  <code>{{docs.fixed.0010}}</code> {{docs.text.0052}} <code>{{docs.fixed.0011}}</code>{{docs.text.0053}} <code>{{docs.fixed.0012}}</code> {{docs.text.0054}} <code>{{docs.fixed.0013}}</code> {{docs.text.0055}}</li>
+  <li>{{docs.text.0056}} <code>{{docs.fixed.0014}}</code> {{docs.text.0057}}<code>{{docs.fixed.0015}}</code>{{docs.text.0058}} <code>{{docs.fixed.0016}}</code>{{docs.text.0059}}
+  <code>{{docs.fixed.0017}}</code>{{docs.text.0060}}</li>
+</ul>
+
+<h3 id="dns-and-multiple-interfaces">{{docs.text.0061}}</h3>
+<p>
+  {{docs.text.0062}}
+</p>
+<ul>
+  <li>{{docs.text.0063}} <code>{{docs.fixed.0018}}</code> {{docs.text.0064}} <code>{{docs.fixed.0019}}</code> {{docs.text.0065}} <code>{{docs.fixed.0020}}</code>{{docs.text.0066}}</li>
+  <li>{{docs.text.0067}}</li>
+  <li>{{docs.text.0068}} <code>{{docs.fixed.0021}}</code>{{docs.text.0069}}</li>
+</ul>
+
+<!-- ================================================================ -->
+<h2 id="introduction">{{docs.text.0070}}</h2>
+<p class="lead">
+  {{docs.text.0071}} <code>{{docs.fixed.0022}}</code>{{docs.text.0072}}
+</p>
+<p>
+  {{docs.text.0073}}
+</p>
+<p>
+  {{docs.text.0074}}
+</p>
+<p>
+  {{docs.text.0075}}
+</p>
+<p>
+  {{docs.text.0076}}
+</p>
+
+<!-- ================================================================ -->
+<h2 id="installation">{{docs.text.0077}}</h2>
+<div class="note warn">
+  <strong>{{docs.text.0078}}</strong> {{docs.text.0079}} <code>{{docs.fixed.0023}}</code>{{docs.text.0080}}
+  <code>{{docs.fixed.0024}}</code>{{docs.text.0081}} <code>{{docs.fixed.0025}}</code> {{docs.text.0082}}
+  <code>{{docs.fixed.0026}}</code> {{docs.text.0083}}
+</div>
+<p>
+  {{docs.text.0084}}
+  <code>{{docs.fixed.0027}}</code> {{docs.text.0085}}
+  <code>{{docs.fixed.0028}}</code>{{docs.text.0086}}
+  <a href="https://github.com/amini8/9ns/releases">{{docs.text.0087}}</a> {{docs.text.0088}}
+</p>
+<p>
+  {{docs.text.0089}}
+  <code>{{docs.fixed.0029}}</code> {{docs.text.0090}} <code>{{docs.fixed.0030}}</code>{{docs.text.0091}}
+</p>
+<p>
+  {{docs.text.0092}} <code>{{docs.fixed.0031}}</code> {{docs.text.0093}}
+  <code>{{docs.fixed.0032}}</code> {{docs.text.0094}}
+</p>
+<pre><code>{{docs.fixed.0033}}</code></pre>
+<p>
+  {{docs.text.0095}} <code>{{docs.fixed.0034}}</code>{{docs.text.0096}} <code>{{docs.fixed.0035}}</code>{{docs.text.0097}}
+  <code>{{docs.fixed.0036}}</code>{{docs.text.0098}} <code>{{docs.fixed.0037}}</code>{{docs.text.0099}}
+  <code>{{docs.fixed.0038}}</code>{{docs.text.0100}} <code>{{docs.fixed.0039}}</code>{{docs.text.0101}} <code>{{docs.fixed.0040}}</code>{{docs.text.0102}}
+  <code>{{docs.fixed.0041}}</code>{{docs.text.0103}} <code>{{docs.fixed.0042}}</code>{{docs.text.0104}} <code>{{docs.fixed.0043}}</code>{{docs.text.0105}}
+  <code>{{docs.fixed.0044}}</code>{{docs.text.0106}} <code>{{docs.fixed.0045}}</code> {{docs.text.0107}} <code>{{docs.fixed.0046}}</code>{{docs.text.0108}}
+  <code>{{docs.fixed.0047}}</code> {{docs.text.0109}} <code>{{docs.fixed.0048}}</code> {{docs.text.0110}} <code>{{docs.fixed.0049}}</code>
+  {{docs.text.0111}} <code>{{docs.fixed.0050}}</code> {{docs.text.0112}} <code>{{docs.fixed.0051}}</code> {{docs.text.0113}} <code>{{docs.fixed.0052}}</code> {{docs.text.0114}} <code>{{docs.fixed.0053}}</code> {{docs.text.0115}}
+</p>
+<p>
+  {{docs.text.0116}} <em>{{docs.text.0117}}</em> {{docs.text.0118}}
+  <code>{{docs.fixed.0054}}</code> {{docs.text.0119}}
+  <code>{{docs.fixed.0055}}</code> {{docs.text.0120}} <strong>{{docs.text.0121}}</strong>{{docs.text.0122}}
+  <code>{{docs.fixed.0056}}</code> {{docs.text.0123}} <code>{{docs.fixed.0057}}</code> {{docs.text.0124}}
+</p>
+<p>
+  <code>{{docs.fixed.0058}}</code> {{docs.text.0125}} <code>{{docs.fixed.0059}}</code>{{docs.text.0126}}
+</p>
+<div class="note">
+  {{docs.text.0127}} <code>{{docs.fixed.0060}}</code> {{docs.text.0128}}
+  <a href="#kernel-driver">{{docs.text.0129}}</a>{{docs.text.0130}}
+</div>
+<h3 id="installer-defaults">{{docs.text.0348}}</h3>
+<p>{{docs.text.0349}}</p>
+<div class="note warn">{{docs.text.0350}}</div>
+<p>{{docs.text.0351}}</p>
+<h3 id="removal-and-repair">{{docs.text.0352}}</h3>
+<p>{{docs.text.0353}}</p>
+<p>{{docs.text.0354}}</p>
+
+<h2 id="quick-start">{{docs.text.0131}}</h2>
+<p>
+  {{docs.text.0132}}
+  <strong>{{docs.text.0133}}</strong> {{docs.text.0134}} <strong>{{docs.text.0135}}</strong> {{docs.text.0136}}
+</p>
+<p>
+  {{docs.text.0137}}
+</p>
+<p>
+  {{docs.text.0138}} <strong>{{docs.text.0139}}</strong> {{docs.text.0140}}
+</p>
+<pre><code>{{docs.fixed.0061}}</code></pre>
+<p>
+  {{docs.text.0141}} <em>{{docs.text.0142}}</em> {{docs.text.0143}}
+  <em>{{docs.text.0144}}</em> {{docs.text.0145}}
+</p>
+<h2 id="main-window">{{docs.text.0146}}</h2>
+<p>
+  {{docs.text.0147}} <em>{{docs.text.0148}}</em> {{docs.text.0149}}
+  <em>{{docs.text.0150}}</em> {{docs.text.0151}} <code>{{docs.fixed.0062}}</code>{{docs.text.0152}}
+  <code>{{docs.fixed.0063}}</code>{{docs.text.0153}}
+</p>
+<ul>
+  <li><strong>{{docs.text.0154}}</strong> {{docs.text.0155}}</li>
+  <li><strong>{{docs.text.0156}}</strong> {{docs.text.0157}}<code>{{docs.fixed.0064}}</code>{{docs.text.0158}}</li>
+  <li><strong>{{docs.text.0159}}</strong> {{docs.text.0160}}</li>
+  <li><strong>{{docs.text.0161}}</strong> {{docs.text.0162}}</li>
+  <li><strong>{{docs.text.0163}}</strong> {{docs.text.0164}}</li>
+  <li><strong>{{docs.text.0165}}</strong> {{docs.text.0166}}</li>
+</ul>
+<p>
+  <em>{{docs.text.0167}}</em> {{docs.text.0168}} <em>{{docs.text.0169}}</em> {{docs.text.0170}}
+</p>
+
+<h2 id="dns-servers">{{docs.text.0171}}</h2>
+<p>
+  {{docs.text.0172}} <em>{{docs.text.0173}}</em> {{docs.text.0174}}
+</p>
+<table>
+  <tr><th>{{docs.text.0175}}</th><th>{{docs.text.0176}}</th><th>{{docs.text.0177}}</th></tr>
+  <tr><td><code>{{docs.fixed.0065}}</code></td><td>{{docs.text.0178}}<code>{{docs.fixed.0066}}</code>{{docs.text.0179}} <code>{{docs.fixed.0067}}</code>{{docs.text.0180}}</td>
+      <td>{{docs.text.0181}}</td></tr>
+  <tr><td><code>{{docs.fixed.0068}}</code></td><td><code>{{docs.fixed.0069}}</code></td>
+      <td><code>{{docs.fixed.0070}}</code>{{docs.text.0182}} <code>{{docs.fixed.0071}}</code></td></tr>
+  <tr><td><code>{{docs.fixed.0072}}</code></td><td>{{docs.text.0183}}</td>
+      <td><code>{{docs.fixed.0073}}</code> {{docs.text.0184}} <code>{{docs.fixed.0074}}</code>{{docs.text.0185}} <code>{{docs.fixed.0075}}</code></td></tr>
+  <tr><td><code>{{docs.fixed.0076}}</code></td><td>{{docs.text.0186}}</td>
+      <td><code>{{docs.fixed.0077}}</code> {{docs.text.0187}} <code>{{docs.fixed.0078}}</code> {{docs.text.0188}} <code>{{docs.fixed.0079}}</code></td></tr>
+  <tr><td><code>{{docs.fixed.0080}}</code></td><td><code>{{docs.fixed.0081}}</code></td>
+      <td><code>{{docs.fixed.0082}}</code> {{docs.text.0189}} <code>{{docs.fixed.0083}}</code></td></tr>
+  <tr><td><code>{{docs.fixed.0084}}</code></td><td>{{docs.text.0190}} <code>{{docs.fixed.0085}}</code> {{docs.text.0191}}</td>
+      <td>{{docs.text.0192}}</td></tr>
+</table>
+<p>
+  {{docs.text.0193}} <em>{{docs.text.0194}}</em> {{docs.text.0195}} <code>{{docs.fixed.0086}}</code> {{docs.text.0196}}<code>{{docs.fixed.0087}}</code>{{docs.text.0197}}<code>{{docs.fixed.0088}}</code>{{docs.text.0198}}<code>{{docs.fixed.0089}}</code>{{docs.text.0199}}<code>{{docs.fixed.0090}}</code>{{docs.text.0200}}
+  <a href="https://github.com/DNSCrypt/dnscrypt-resolvers">{{docs.text.0201}}</a> {{docs.text.0202}}
+</p>
+<p>{{docs.text.0203}}</p>
+<pre><code>{{docs.fixed.0091}}</code></pre>
+
+<h2 id="rules">{{docs.text.0204}}</h2>
+<p>
+  {{docs.text.0205}}
+</p>
+<ul>
+  <li><strong>{{docs.text.0206}}</strong> {{docs.text.0207}}
+  <code>{{docs.fixed.0092}}</code>{{docs.text.0208}} <code>{{docs.fixed.0093}}</code> {{docs.text.0209}} <code>{{docs.fixed.0094}}</code> {{docs.text.0210}}
+  <em>{{docs.text.0211}}</em> {{docs.text.0212}} <code>{{docs.fixed.0095}}</code> {{docs.text.0213}}</li>
+  <li><code>{{docs.fixed.0096}}</code> {{docs.text.0214}}</li>
+  <li><code>{{docs.fixed.0097}}</code> {{docs.text.0215}}
+  <code>{{docs.fixed.0098}}</code>{{docs.text.0216}} <code>{{docs.fixed.0099}}</code> {{docs.text.0217}}<code>{{docs.fixed.0100}}</code>{{docs.text.0218}}<code>{{docs.fixed.0101}}</code>{{docs.text.0219}}
+  <code>{{docs.fixed.0102}}</code>{{docs.text.0220}} <code>{{docs.fixed.0103}}</code>{{docs.text.0221}}</li>
+  <li><code>{{docs.fixed.0104}}</code> {{docs.text.0222}}</li>
+  <li><code>{{docs.fixed.0105}}</code> {{docs.text.0223}}</li>
+</ul>
+<p>
+  {{docs.text.0224}} <code>{{docs.fixed.0106}}</code> {{docs.text.0225}}
+</p>
+<pre><code>{{docs.fixed.0107}}</code></pre>
+
+<h2 id="pools-and-relays">{{docs.text.0226}}</h2>
+<p>
+  {{docs.text.0227}}
+</p>
+<table>
+  <tr><th>{{docs.text.0228}}</th><th>{{docs.text.0229}}</th></tr>
+  <tr><td><code>{{docs.fixed.0108}}</code></td><td>{{docs.text.0230}}</td></tr>
+  <tr><td><code>{{docs.fixed.0109}}</code></td><td>{{docs.text.0231}}</td></tr>
+  <tr><td><code>{{docs.fixed.0110}}</code></td><td>{{docs.text.0232}}</td></tr>
+  <tr><td><code>{{docs.fixed.0111}}</code></td><td>{{docs.text.0233}}</td></tr>
+</table>
+<p>
+  {{docs.text.0234}} <strong>{{docs.text.0235}}</strong>{{docs.text.0236}} <code>{{docs.fixed.0112}}</code>{{docs.text.0237}} <code>{{docs.fixed.0113}}</code> {{docs.text.0238}} <strong>{{docs.text.0239}}</strong>{{docs.text.0240}}
+  <code>{{docs.fixed.0114}}</code> {{docs.text.0241}}
+</p>
+
+<h2 id="dns-servers-import">{{docs.text.0242}}</h2>
+<p>
+  {{docs.text.0243}} <strong>{{docs.text.0244}}</strong> {{docs.text.0245}}
+</p>
+<ul>
+  <li><a href="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v2/public-resolvers.md"><code>{{docs.fixed.0115}}</code></a>
+  {{docs.text.0246}} <a href="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v2/relays.md"><code>{{docs.fixed.0116}}</code></a>
+  {{docs.text.0247}}</li>
+  <li><a href="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-servers.md"><code>{{docs.fixed.0117}}</code></a>
+  {{docs.text.0248}} <a href="https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/odoh-relays.md"><code>{{docs.fixed.0118}}</code></a>
+  {{docs.text.0249}}</li>
+</ul>
+<p>
+  {{docs.text.0250}} <strong>{{docs.text.0251}}</strong>{{docs.text.0252}} <strong>{{docs.text.0253}}</strong>{{docs.text.0254}}
+  <strong>{{docs.text.0255}}</strong> {{docs.text.0256}}
+</p>
+
+<h2 id="forward-proxy">{{docs.text.0257}}</h2>
+<p>
+  {{docs.text.0258}} <em>{{docs.text.0259}}</em> {{docs.text.0260}}<code>{{docs.fixed.0119}}</code>{{docs.text.0261}} <code>{{docs.fixed.0120}}</code> {{docs.text.0262}}
+</p>
+<ul>
+  <li>{{docs.text.0263}} <code>{{docs.fixed.0121}}</code> {{docs.text.0264}}</li>
+  <li>{{docs.text.0265}} <code>{{docs.fixed.0122}}</code>{{docs.text.0266}}</li>
+  <li>{{docs.text.0267}} <code>{{docs.fixed.0123}}</code> {{docs.text.0268}} <code>{{docs.fixed.0124}}</code> {{docs.text.0269}}</li>
+  <li>{{docs.text.0270}}</li>
+  <li>{{docs.text.0271}}</li>
+  <li>{{docs.text.0272}}</li>
+</ul>
+<p>
+  {{docs.text.0273}} <code>{{docs.fixed.0125}}</code> {{docs.text.0274}}
+  <code>{{docs.fixed.0126}}</code> {{docs.text.0275}} <code>{{docs.fixed.0127}}</code> {{docs.text.0276}} <code>{{docs.fixed.0128}}</code> {{docs.text.0277}}
+</p>
+<pre><code>{{docs.fixed.0129}}</code></pre>
+
+<h2 id="configuration-files-and-logs">{{docs.text.0278}}</h2>
+<p>
+  {{docs.text.0279}}
+</p>
+<pre><code>{{docs.fixed.0130}}</code></pre>
+<p>
+  {{docs.text.0280}}
+  <a href="https://github.com/amini8/9ns/blob/master/src/config/config.example.json"><code>{{docs.fixed.0131}}</code></a>
+  {{docs.text.0281}} <em>{{docs.text.0282}}</em> {{docs.text.0283}} <code>{{docs.fixed.0132}}</code> {{docs.text.0284}}
+  <code>{{docs.fixed.0133}}</code> {{docs.text.0285}} <code>{{docs.fixed.0134}}</code>{{docs.text.0286}} <code>{{docs.fixed.0135}}</code> {{docs.text.0287}}
+  <code>{{docs.fixed.0136}}</code> {{docs.text.0288}}
+</p>
+<p>
+  {{docs.text.0289}} <code>{{docs.fixed.0137}}</code>{{docs.text.0290}}
+  <code>{{docs.fixed.0138}}</code>{{docs.text.0291}} <code>{{docs.fixed.0139}}</code> {{docs.text.0292}} <code>{{docs.fixed.0140}}</code>{{docs.text.0293}} <code>{{docs.fixed.0141}}</code>
+  {{docs.text.0294}}
+</p>
+
+<h2 id="windows-service-mode">{{docs.text.0295}}</h2>
+<p>
+  {{docs.text.0296}}
+</p>
+<pre><code>{{docs.fixed.0142}}</code></pre>
+<p>
+  {{docs.text.0297}}
+  <em>{{docs.text.0298}}</em>{{docs.text.0299}} <code>{{docs.fixed.0143}}</code> {{docs.text.0300}}
+  <code>{{docs.fixed.0144}}</code>{{docs.text.0301}}
+</p>
+<p>
+  {{docs.text.0302}}
+</p>
+<p>
+  <code>{{docs.fixed.0145}}</code> {{docs.text.0303}} <code>{{docs.fixed.0146}}</code> {{docs.text.0304}}
+</p>
+
+<h2 id="kernel-driver">{{docs.text.0305}}</h2>
+<p>
+  {{docs.text.0306}} <strong>{{docs.text.0307}}</strong> {{docs.text.0308}}<code>{{docs.fixed.0147}}</code>{{docs.text.0309}} <code>{{docs.fixed.0148}}</code>{{docs.text.0310}}
+</p>
+<ul>
+  <li>{{docs.text.0311}}
+  <code>{{docs.fixed.0149}}</code> {{docs.text.0312}} <em>{{docs.text.0313}}</em>{{docs.text.0314}}</li>
+  <li>{{docs.text.0315}} <code>{{docs.fixed.0150}}</code>{{docs.text.0316}}</li>
+  <li>{{docs.text.0317}}<code>{{docs.fixed.0151}}</code>{{docs.text.0318}}
+  <em>{{docs.text.0319}}</em>{{docs.text.0320}}</li>
+</ul>
+<div class="note warn">
+  {{docs.text.0321}}
+</div>
+
+<h2 id="building-from-source">{{docs.text.0322}}</h2>
+<p>
+  {{docs.text.0323}}<code>{{docs.fixed.0152}}</code>{{docs.text.0324}}
+</p>
+<pre><code>{{docs.fixed.0153}}</code></pre>
+<p>
+  {{docs.text.0325}}
+</p>
+<pre><code>{{docs.fixed.0154}}</code></pre>
+<p>
+  {{docs.text.0326}}
+</p>
+<pre><code>{{docs.fixed.0155}}</code></pre>
+<p>
+  {{docs.text.0327}} <code>{{docs.fixed.0156}}</code> {{docs.text.0328}}
+</p>
+
+<h2 id="release-notes">{{docs.text.0329}}</h2>
+<ul>
+  <li>{{docs.text.0330}}</li>
+  <li>{{docs.text.0331}}</li>
+  <li>{{docs.text.0332}} <code>{{docs.fixed.0157}}</code> {{docs.text.0333}} <code>{{docs.fixed.0158}}</code>
+  {{docs.text.0334}} <code>{{docs.fixed.0159}}</code> {{docs.text.0335}}</li>
+  <li>{{docs.text.0336}}</li>
+  <li>{{docs.text.0337}} <code>{{docs.fixed.0160}}</code> {{docs.text.0338}}</li>
+  <li>{{docs.text.0339}} <code>{{docs.fixed.0161}}</code> {{docs.text.0340}} <code>{{docs.fixed.0162}}</code>{{docs.text.0341}}</li>
+  <li>{{docs.text.0342}}</li>
+</ul>
+
+<div class="docs-license">
+  <p>
+    {{docs.text.0343}}
+    <a href="https://github.com/amini8/9ns/blob/master/LICENSE">{{docs.text.0344}}</a>{{docs.text.0345}}
+    <a href="https://github.com/amini8/9ns">{{docs.text.0346}}</a>{{docs.text.0347}}
+  </p>
+</div>
+
+</main>
+</div>

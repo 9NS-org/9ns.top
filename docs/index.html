@@ -19,6 +19,7 @@
         <a href="/#features">Features</a>
         <a href="/pricing/">Pricing</a>
         <a href="/docs/" aria-current="page">Documentation</a>
+        <a href="/screenshots/">Screenshots</a>
         <a href="https://github.com/amini8/9ns">GitHub</a>
         <a class="button button-small" href="https://github.com/amini8/9ns/releases">Download</a>
       </nav>
@@ -235,8 +236,9 @@
 <pre><code>example.com   A     12.4 ms   Secure   DoH  cloudflare-doh
 iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
 <p>
-  Right-click any row to inspect the decoded DNS packet, block or bypass that domain, or
-  copy the name. To make 9NS start automatically, enable <em>Autostart</em> in the
+  Right-click any row to open the Query Inspector, block or bypass that domain, or
+  copy the name. The Inspector keeps the event summary, query packet and response packet
+  separate. To make 9NS start automatically, enable <em>Autostart</em> in the
   settings; to keep it running after the window is closed, leave
   <em>Close to tray</em> enabled.
 </p>
@@ -253,7 +255,8 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   upstream latency.</li>
   <li><strong>Query Log</strong> - the central, real-time view of all DNS traffic: query
   name, type, response code, target server, latency and DNSSEC status badges. Filter by
-  domain (<code>Ctrl+F</code>) or status, and right-click any row for context actions.</li>
+  domain (<code>Ctrl+F</code>) or status, sort latency numerically, and right-click any row
+  for context actions.</li>
   <li><strong>Servers &amp; Pools</strong> - manage upstream servers, pools and the
   default target, with inline reachability tests.</li>
   <li><strong>Rules</strong> - the routing and blocking engine, evaluated top to bottom
@@ -263,9 +266,13 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   <li><strong>System Log</strong> - the diagnostics output.</li>
 </ul>
 <p>
-  <em>Inspect Query Details...</em> opens a decoded view of the DNS packet - question,
-  answer and authority sections side by side with a hex dump. Edits are a draft until
-  saved and take effect on the next engine start. When you close the window,
+  <em>Inspect Query Details...</em> opens a Summary tab and separate Query and Response
+  tabs. Each packet tab places decoded DNS fields (header, questions and resource-record
+  sections) beside a read-only raw hex dump, so a captured request remains visible even
+  when there is also a response. Missing packets are explained, and malformed packets
+  show their decode status while retaining the raw dump. Opaque record data is available
+  as hexadecimal RDATA. Edits are a draft until saved and take effect on the next engine
+  start. When you close the window,
   9NS keeps running minimized in the system tray (if enabled); <em>File &rsaquo;
   Exit</em> always quits.
 </p>
@@ -468,6 +475,13 @@ iana.org      AAAA   9.8 ms   Secure   DoT  google-dot</code></pre>
   desktop mode first; the service picks it up at its next start.
 </p>
 <p>
+  During installation, 9NS checks that an existing service registration points to the
+  same executable before updating its description; a conflicting registration is left
+  untouched. If registration fails after a new service was created, 9NS requests
+  rollback and reports whether deletion was requested or the final state is unknown.
+  Windows may defer physical removal until the service is stopped and its handles close.
+</p>
+<p>
   <code>--restore-dns</code> puts the original adapter DNS settings back without starting
   the engine - useful before removing an old installation or after an abnormal exit.
   Service command-line operations also accept <code>--quiet</code> to suppress modal
@@ -523,6 +537,11 @@ python scripts/create_setup.py</code></pre>
 
 <h2 id="release-notes">Version 1.1.0</h2>
 <ul>
+  <li>The DNS Query Inspector now separates event summary, query and response views.
+  Each packet view shows decoded fields beside a raw hex dump; missing or malformed
+  packets are identified explicitly, and opaque record data can be inspected as hex.</li>
+  <li>Windows service installation verifies an existing registration before changing
+  it and reports rollback status when setup of a newly created service fails.</li>
   <li>The setup program gained real <code>/uninstall</code> and <code>/repair</code>
   modes, replacing the generated <code>uninstall.bat</code> shortcut. Teardown now closes
   the app, stops and deletes the service, waits for the watchdog, restores adapter DNS and
@@ -552,7 +571,7 @@ python scripts/create_setup.py</code></pre>
     <div class="container footer-inner">
       <a class="brand footer-brand" href="/" aria-label="9NS home"><img src="/assets/9ns-nodes.svg" alt="" width="36" height="36"><span>9NS</span></a>
       <p>Open source under <a href="https://github.com/amini8/9ns/blob/master/LICENSE">GNU AGPLv3</a>.</p>
-      <nav aria-label="Footer navigation"><a href="https://github.com/amini8/9ns">Source code</a><a href="https://github.com/amini8/9ns/releases">Releases</a></nav>
+      <nav aria-label="Footer navigation"><a href="/screenshots/">Screenshots</a><a href="https://github.com/amini8/9ns">Source code</a><a href="https://github.com/amini8/9ns/releases">Releases</a></nav>
     </div>
   </footer>
 </body>

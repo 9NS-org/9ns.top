@@ -1,0 +1,16 @@
+[
+  {"code":"en","nativeName":"English","direction":"ltr"},
+  {"code":"de","nativeName":"Deutsch","direction":"ltr"},
+  {"code":"ar","nativeName":"العربية","direction":"rtl"},
+  {"code":"fa","nativeName":"فارسی","direction":"rtl"},
+  {"code":"zh","nativeName":"中文","direction":"ltr"},
+  {"code":"ko","nativeName":"한국어","direction":"ltr"},
+  {"code":"ja","nativeName":"日本語","direction":"ltr"},
+  {"code":"es","nativeName":"Español","direction":"ltr"},
+  {"code":"ru","nativeName":"Русский","direction":"ltr"},
+  {"code":"hi","nativeName":"हिन्दी","direction":"ltr"},
+  {"code":"ms","nativeName":"Bahasa Melayu","direction":"ltr"},
+  {"code":"hy","nativeName":"Հայերեն","direction":"ltr"},
+  {"code":"tr","nativeName":"Türkçe","direction":"ltr"},
+  {"code":"fr","nativeName":"Français","direction":"ltr"}
+]

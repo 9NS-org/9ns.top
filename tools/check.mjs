@@ -1,176 +1,242 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { listOutput, outputRoot, publicFiles, rejectSymlinkPath, repoRoot } from './build.mjs';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getCatalog, getLanguage, getMessage, LANGUAGES } from '../src/i18n/catalogs.js';
+import { pathForLocale } from '../src/i18n/routing.js';
 
-const origin = 'https://9ns.top';
-const releases = 'https://github.com/amini8/9ns/releases';
-const expected = publicFiles.map(([, target]) => target).sort();
-assert.deepEqual((await listOutput()).sort(), expected, 'Public output must match the allowlist exactly');
+const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
+const out = join(root, 'out');
+const pages = ['home', 'pricing', 'docs', 'screenshots'];
+const english = JSON.parse(await readFile(join(root, 'locales/en.json'), 'utf8'));
+const expectedCodes = ['en', 'de', 'ar', 'fa', 'zh', 'ko', 'ja', 'es', 'ru', 'hi', 'ms', 'hy', 'tr', 'fr'];
+assert.deepEqual(LANGUAGES.map(({ code }) => code), expectedCodes, 'Supported locale codes and order');
+assert.equal(getLanguage('ar').direction, 'rtl');
+assert.equal(getLanguage('fa').direction, 'rtl');
+assert.equal(getLanguage('de').direction, 'ltr');
+assert.equal(getMessage('xx', 'home.text.0001'), english.messages['home.text.0001'], 'Unknown locale falls back to English');
 
-const contents = new Map();
-for (const [source, target] of publicFiles) {
-  const sourcePath = join(repoRoot, source);
-  await rejectSymlinkPath(sourcePath);
-  const bytes = await readFile(join(outputRoot, target));
-  assert.ok(bytes.equals(await readFile(sourcePath)), 'Output differs from authoritative source: ' + target);
-  contents.set(target, bytes.toString('utf8'));
+function placeholders(value) {
+  return [...String(value).matchAll(/\{([A-Za-z0-9_]+)\}/g)].map((match) => match[1]).sort();
 }
 
-function decodeEntities(text) {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (entity, name) => {
-    if (name[0] === '#') {
-      return String.fromCodePoint(name[1].toLowerCase() === 'x'
-        ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10));
-    }
-    return { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' }[name.toLowerCase()];
+function parseAttributes(tag) {
+  return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((match) => [match[1].toLowerCase(), match[2]]));
+}
+
+function decodeHtml(value) {
+  return value
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#x27;', "'")
+    .replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&amp;', '&');
+}
+
+function findMeta(html, key, value) {
+  for (const tag of html.match(/<meta\b[^>]*>/g) ?? []) {
+    const attributes = parseAttributes(tag);
+    if (attributes[key] === value) return decodeHtml(attributes.content ?? '');
+  }
+  return null;
+}
+
+function findLink(html, relation, attribute, value) {
+  for (const tag of html.match(/<link\b[^>]*>/g) ?? []) {
+    const attributes = parseAttributes(tag);
+    if (attributes.rel === relation && attributes[attribute] === value) return attributes;
+  }
+  return null;
+}
+
+for (const { code, direction } of LANGUAGES) {
+  const catalog = JSON.parse(await readFile(join(root, `locales/${code}.json`), 'utf8'));
+  assert.equal(catalog.code, code, `${code} catalog code`);
+  assert.equal(catalog.direction, direction, `${code} direction`);
+  assert.deepEqual(Object.keys(catalog.messages).sort(), Object.keys(english.messages).sort(), `${code} message keys`);
+  assert.deepEqual(catalog.fixedMessages, english.fixedMessages, `${code} fixed message key list`);
+  for (const key of english.fixedMessages) {
+    assert.equal(catalog.messages[key], english.messages[key], `${code} invariant value ${key}`);
+  }
+  for (const [key, source] of Object.entries(english.messages)) {
+    assert.deepEqual(placeholders(catalog.messages[key]), placeholders(source), `${code} placeholders for ${key}`);
+    assert.ok(!catalog.messages[key].includes('{{'), `${code} unresolved template marker in ${key}`);
+  }
+}
+
+function allFiles(directory) {
+  return readdir(directory, { withFileTypes: true }).then(async (entries) => {
+    const paths = await Promise.all(entries.map(async (entry) => {
+      const absolute = join(directory, entry.name);
+      return entry.isDirectory() ? allFiles(absolute) : [absolute];
+    }));
+    return paths.flat();
   });
 }
 
-function markup(text) {
-  return text.replace(/<!--[\s\S]*?-->/g, '');
+const generatedFiles = await allFiles(out);
+const relativeOutputs = new Set(generatedFiles.map((path) => relative(out, path).replaceAll('\\', '/')));
+function outputPath(locale, page) {
+  const route = pathForLocale(locale, page).replace(/^\//, '');
+  return join(out, route, 'index.html');
 }
 
-function attributes(tag) {
-  const attrs = new Map();
-  for (const match of tag.matchAll(/([:\w-]+)\s*=\s*(["'])(.*?)\2/gs)) {
-    attrs.set(match[1].toLowerCase(), decodeEntities(match[3]));
-  }
-  return attrs;
-}
+for (const { code, direction } of LANGUAGES) {
+  for (const page of pages) {
+    const path = outputPath(code, page);
+    await stat(path);
+    const html = await readFile(path, 'utf8');
+    const catalog = getCatalog(code);
+    const title = catalog.messages[`${page}.meta.title`];
+    const description = catalog.messages[`${page}.meta.description`];
+    const canonical = `https://9ns.top${pathForLocale(code, page)}`;
 
-function plainText(html) {
-  return decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-}
+    assert.match(html, new RegExp(`<html[^>]*\\blang="${code}"`), `${code} ${page} html lang`);
+    assert.match(html, new RegExp(`<html[^>]*\\bdir="${direction}"`), `${code} ${page} html direction`);
+    const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
+    assert.ok(header, `${code} ${page} renders the site header`);
+    assert.ok(!header.includes(`href="${pathForLocale(code, 'screenshots')}"`), `${code} ${page} header omits Screenshots`);
+    if (page === 'docs') {
+      const pageContent = html.slice(html.indexOf('</header>'), html.indexOf('<footer'));
+      const screenshotsLink = `href="${pathForLocale(code, 'screenshots')}"`;
+      assert.equal(pageContent.split(screenshotsLink).length - 1, 2, `${code} Docs exposes Screenshots in desktop and mobile navigation`);
+    }
+    assert.match(html, /<select\b[^>]*aria-label=/, `${code} ${page} language selector accessible name`);
+    const options = [...html.matchAll(/<option\b[^>]*\bvalue="([^"]+)"/g)].map((match) => match[1]);
+    assert.deepEqual(options, expectedCodes, `${code} ${page} selector options`);
+    assert.ok(!html.includes('{{'), `${code} ${page} contains unresolved template marker`);
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, `${code} ${page} renders the shared footer`);
+    assert.match(footer, /class="[^"]*\bfooter-shell\b/, `${code} ${page} uses the modern footer shell`);
+    const footerBrand = footer.match(/<a\b[^>]*class="[^"]*\bfooter-brand\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
+    assert.ok(footerBrand, `${code} ${page} renders a footer brand mark`);
+    assert.match(footerBrand, /src="\/assets\/9ns-wordmark-light\.svg"/, `${code} ${page} uses the dedicated footer wordmark`);
+    assert.doesNotMatch(footerBrand, /9ns-nodes\.svg|<span/, `${code} ${page} avoids the illustration and duplicate wordmark`);
+    for (const key of ['home.text.0001', 'site.footer.explore', 'site.footer.resources', 'site.footer.openSource', 'site.footer.license']) {
+      assert.ok(footer.includes(catalog.messages[key]), `${code} ${page} renders localized footer ${key}`);
+    }
+    for (const linkedPage of ['pricing', 'docs', 'screenshots']) {
+      assert.ok(footer.includes(`href="${pathForLocale(code, linkedPage)}"`), `${code} ${page} footer links to localized ${linkedPage}`);
+    }
+    const titleTag = html.match(/<title>([\s\S]*?)<\/title>/);
+    assert.ok(titleTag, `${code} ${page} has a title element`);
+    assert.equal(decodeHtml(titleTag[1]), title, `${code} ${page} localized title`);
+    assert.equal(findMeta(html, 'name', 'description'), description, `${code} ${page} localized meta description`);
+    assert.equal(findLink(html, 'canonical', 'href', canonical)?.href, canonical, `${code} ${page} canonical URL`);
 
-const ids = new Map();
-for (const [file, text] of contents) {
-  if (!/\.(html|svg)$/.test(file)) continue;
-  const found = new Set();
-  for (const tag of markup(text).matchAll(/<[a-z][^>]*>/gi)) {
-    const id = attributes(tag[0]).get('id');
-    if (id !== undefined) {
-      assert.ok(!found.has(id), 'Duplicate id in ' + file + ': ' + id);
-      found.add(id);
+    const alternates = html.match(/<link\b[^>]*\brel="alternate"[^>]*>/g) ?? [];
+    const alternateAttrs = alternates.map(parseAttributes);
+    assert.equal(alternateAttrs.length, LANGUAGES.length + 1, `${code} ${page} has all hreflang alternates plus x-default`);
+    for (const { code: alternateCode } of LANGUAGES) {
+      const expectedUrl = `https://9ns.top${pathForLocale(alternateCode, page)}`;
+      assert.ok(alternateAttrs.some((item) => item.hreflang === alternateCode && item.href === expectedUrl), `${code} ${page} hreflang ${alternateCode}`);
+    }
+    assert.ok(alternateAttrs.some((item) => item.hreflang === 'x-default' && item.href === `https://9ns.top${pathForLocale('en', page)}`), `${code} ${page} x-default alternate`);
+
+    assert.equal(findMeta(html, 'property', 'og:title'), title, `${code} ${page} Open Graph title`);
+    assert.equal(findMeta(html, 'property', 'og:description'), description, `${code} ${page} Open Graph description`);
+    assert.equal(findMeta(html, 'property', 'og:url'), canonical, `${code} ${page} Open Graph URL`);
+    assert.equal(findMeta(html, 'property', 'og:type'), 'website', `${code} ${page} Open Graph type`);
+    assert.equal(findMeta(html, 'property', 'og:site_name'), '9NS', `${code} ${page} Open Graph site name`);
+    assert.equal(findMeta(html, 'property', 'og:image'), 'https://9ns.top/assets/dns-9ns.jpg', `${code} ${page} Open Graph image`);
+    assert.equal(findMeta(html, 'property', 'og:image:width'), '1920', `${code} ${page} social image width`);
+    assert.equal(findMeta(html, 'property', 'og:image:height'), '446', `${code} ${page} social image height`);
+    assert.equal(findMeta(html, 'property', 'og:image:alt'), catalog.messages['home.attr.0001'], `${code} ${page} localized social image alt`);
+    assert.equal(findMeta(html, 'name', 'twitter:card'), 'summary_large_image', `${code} ${page} Twitter card type`);
+    assert.equal(findMeta(html, 'name', 'twitter:title'), title, `${code} ${page} Twitter title`);
+    assert.equal(findMeta(html, 'name', 'twitter:description'), description, `${code} ${page} Twitter description`);
+    assert.equal(findMeta(html, 'name', 'twitter:image'), 'https://9ns.top/assets/dns-9ns.jpg', `${code} ${page} Twitter image`);
+    assert.equal(findMeta(html, 'name', 'twitter:image:alt'), catalog.messages['home.attr.0001'], `${code} ${page} localized Twitter image alt`);
+
+    if (page === 'pricing') {
+      assert.match(html, /class="[^"]*\bpricing-page\b/, `${code} pricing page uses the playful layout`);
+      assert.match(html, /aria-labelledby="pricing-offer-title"/, `${code} pricing offer has an accessible heading`);
+      for (const key of ['pricing.text.0001', 'pricing.text.0013', 'pricing.text.0015', 'pricing.text.0019']) {
+        assert.ok(html.includes(catalog.messages[key]), `${code} pricing renders localized ${key}`);
+      }
+      assert.ok(html.includes('href="https://github.com/amini8/9ns/releases"'), `${code} pricing links to verified releases`);
+    }
+
+    if (page === 'home') {
+      const imageTag = (html.match(/<img\b[^>]*src="\/assets\/dns-9ns\.jpg"[^>]*>/) ?? [])[0];
+      assert.ok(imageTag, `${code} homepage promo image is present`);
+      const imageAttributes = parseAttributes(imageTag);
+      assert.equal(imageAttributes.width, '1920', `${code} homepage promo image width matches source`);
+      assert.equal(imageAttributes.height, '446', `${code} homepage promo image height matches source`);
+      assert.equal(decodeHtml(imageAttributes.alt ?? ''), catalog.messages['home.attr.0001'], `${code} homepage promo image alt matches locale`);
+      const jsonLdMatch = html.match(/<script\b(?=[^>]*\btype="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/);
+      assert.ok(jsonLdMatch, `${code} homepage includes JSON-LD`);
+      const jsonLd = JSON.parse(jsonLdMatch[1]);
+      assert.equal(jsonLd['@context'], 'https://schema.org', `${code} JSON-LD context`);
+      assert.equal(jsonLd['@type'], 'SoftwareApplication', `${code} JSON-LD type`);
+      assert.equal(jsonLd.name, '9NS', `${code} JSON-LD name`);
+      assert.equal(jsonLd.applicationCategory, 'UtilitiesApplication', `${code} JSON-LD application category`);
+      assert.equal(jsonLd.operatingSystem, 'Windows 10 and Windows 11', `${code} JSON-LD operating system`);
+      assert.equal(jsonLd.description, description, `${code} JSON-LD localized description`);
+      assert.equal(jsonLd.url, canonical, `${code} JSON-LD localized URL`);
+      assert.equal(jsonLd.downloadUrl, 'https://github.com/amini8/9ns/releases', `${code} JSON-LD verified download URL`);
+      assert.deepEqual(jsonLd.sameAs, ['https://github.com/amini8/9ns'], `${code} JSON-LD official source repository`);
+      assert.equal(jsonLd.license, 'https://www.gnu.org/licenses/agpl-3.0.html', `${code} JSON-LD license`);
+      assert.equal(jsonLd.isAccessibleForFree, true, `${code} JSON-LD free access`);
+      assert.ok(!('offers' in jsonLd) && !('aggregateRating' in jsonLd) && !('review' in jsonLd), `${code} JSON-LD does not invent offers or ratings`);
+    } else {
+      assert.ok(!html.includes('application/ld+json'), `${code} ${page} does not receive mismatched homepage SoftwareApplication schema`);
+    }
+
+    if (code !== 'en') {
+      assert.ok(html.includes(`href="/${code}/docs/`), `${code} links to localized docs`);
+      assert.ok(html.includes(`href="/${code}/#features"`), `${code} links to localized homepage sections`);
     }
   }
-  ids.set(file, found);
 }
 
-function pageUrl(file) {
-  return new URL('/' + file.replace(/(^|\/)index\.html$/, '$1'), origin);
+for (const page of ['home', 'pricing', 'docs', 'screenshots']) {
+  const template = await readFile(join(root, `content/templates/${page}.html`), 'utf8');
+  const rawText = template.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '').replace(/\{\{[A-Za-z0-9_.-]+\}\}/g, '').replace(/\s/g, '');
+  assert.equal(rawText, '', `${page} template must keep all visible copy in catalogs`);
 }
+for (const asset of ['9ns-nodes.svg', '9ns-wordmark-light.svg', 'batman.gif', 'dns-9ns.jpg', 'site.css']) {
+  assert.ok(relativeOutputs.has(`assets/${asset}`), `Exported asset ${asset}`);
+}
+for (const file of ['sitemap.xml', 'robots.txt', '404.html']) assert.ok(relativeOutputs.has(file), `Exported ${file}`);
 
-function checkReference(value, file) {
-  assert.ok(value.trim(), 'Empty reference in ' + file);
-  assert.ok(!/^javascript:/i.test(value), 'JavaScript URL in ' + file);
-  const url = new URL(value, pageUrl(file));
-  if (url.hostname === '9ns.top') assert.equal(url.origin, origin, 'Production links must use HTTPS without a custom port');
-  if (url.origin !== origin) return;
-  assert.equal(url.protocol, 'https:', 'Internal URLs must use HTTPS');
-  const path = decodeURIComponent(url.pathname).slice(1);
-  const target = expected.includes(path) ? path : (path && !path.endsWith('/') ? path + '/' : path) + 'index.html';
-  assert.ok(contents.has(target), 'Missing internal target from ' + file + ': ' + value);
-  if (url.hash) {
-    const fragment = decodeURIComponent(url.hash.slice(1));
-    assert.ok(ids.get(target)?.has(fragment), 'Missing fragment from ' + file + ': ' + value);
+const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
+assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/, 'Sitemap declares XHTML namespace');
+const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+assert.equal(sitemapEntries.length, LANGUAGES.length * pages.length, 'Sitemap lists every locale/page route');
+const expectedSitemapUrls = new Set(LANGUAGES.flatMap(({ code }) => pages.map((page) => `https://9ns.top${pathForLocale(code, page)}`)));
+const sitemapUrls = new Set();
+for (const entry of sitemapEntries) {
+  const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  assert.ok(location, 'Each sitemap entry has a location');
+  assert.ok(expectedSitemapUrls.has(location), `Sitemap URL is a known localized route: ${location}`);
+  assert.ok(!sitemapUrls.has(location), `Sitemap URL is unique: ${location}`);
+  sitemapUrls.add(location);
+  const pathname = new URL(location).pathname;
+  const page = pages.find((candidate) => LANGUAGES.some(({ code }) => pathForLocale(code, candidate) === pathname));
+  assert.ok(page, `Sitemap entry maps to a known page: ${location}`);
+  const entryLinks = [...entry.matchAll(/<xhtml:link\b[^>]*\/?\s*>/g)].map((match) => parseAttributes(match[0]));
+  assert.equal(entryLinks.length, LANGUAGES.length + 1, `${location} has every XHTML language alternate and x-default`);
+  for (const { code } of LANGUAGES) {
+    const expectedUrl = `https://9ns.top${pathForLocale(code, page)}`;
+    assert.ok(entryLinks.some((link) => link.hreflang === code && link.href === expectedUrl), `${location} sitemap alternate ${code}`);
   }
+  assert.ok(entryLinks.some((link) => link.hreflang === 'x-default' && link.href === `https://9ns.top${pathForLocale('en', page)}`), `${location} sitemap x-default`);
 }
+assert.deepEqual(sitemapUrls, expectedSitemapUrls, 'Sitemap route set matches the exported localized routes');
 
-function checkCss(text, file) {
-  for (const match of text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/gi)) {
-    checkReference(match[2].trim(), file);
-  }
-  for (const match of text.matchAll(/@import\s+(["'])(.*?)\1/gi)) checkReference(match[2], file);
-}
+const robots = await readFile(join(out, 'robots.txt'), 'utf8');
+assert.match(robots, /^Sitemap: https:\/\/9ns\.top\/sitemap\.xml$/m, 'Robots points to the canonical sitemap');
+assert.match(robots, /^User-agent: OAI-SearchBot\nAllow: \/$/m, 'Robots permits OpenAI search crawling');
+assert.match(robots, /^User-agent: Claude-SearchBot\nAllow: \/$/m, 'Robots permits Anthropic search crawling');
+assert.match(robots, /^User-agent: \*\nAllow: \/$/m, 'Robots allows public pages for all other crawlers');
+const css = await readFile(join(out, 'assets/site.css'), 'utf8');
+assert.match(css, /border-inline-end/);
+assert.match(css, /\.language-select/);
+assert.match(css, /direction: ltr; unicode-bidi: isolate/);
+const notFound = await readFile(join(out, '404.html'), 'utf8');
+assert.match(notFound, /noindex/i);
+assert.ok(getCatalog('xx').messages['home.text.0001'], 'Invalid locale catalog lookup falls back to English');
 
-for (const [file, text] of contents) {
-  if (file.endsWith('.css')) checkCss(text, file);
-  if (!/\.(html|svg)$/.test(file)) continue;
-  const html = markup(text);
-  assert.ok(!/<script\b/i.test(html), 'Static pages must not include JavaScript: ' + file);
-  for (const match of html.matchAll(/<[a-z][^>]*>/gi)) {
-    const attrs = attributes(match[0]);
-    assert.ok(!/^<base\b/i.test(match[0]), 'Base URLs are not supported: ' + file);
-    for (const [name, value] of attrs) {
-      assert.ok(!/^on/i.test(name), 'Inline event handler in ' + file);
-      if (['href', 'xlink:href', 'src', 'poster', 'action'].includes(name)) checkReference(value, file);
-      if (/url\(/i.test(value)) checkCss(value, file);
-    }
-  }
-  for (const style of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(style[1], file);
-  for (const anchor of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const attrs = attributes(anchor[1]);
-    const href = attrs.get('href');
-    const label = plainText(anchor[2]) + ' ' + (attrs.get('aria-label') ?? '') + ' ' + (attrs.get('title') ?? '');
-    assert.ok(href, 'Anchor without href in ' + file);
-    if (/\b(download\w*|releases?)\b/i.test(label) || /\/releases(?:[/?#]|$)/i.test(href)
-        || attrs.has('download') || /\.(exe|msi|zip)(?:[?#]|$)/i.test(href)) {
-      assert.equal(href, releases, 'Download/release destination in ' + file);
-    }
-  }
-}
-
-for (const [file, canonical] of [['index.html', origin + '/'], ['pricing/index.html', origin + '/pricing/'], ['docs/index.html', origin + '/docs/']]) {
-  const html = markup(contents.get(file));
-  const links = [...html.matchAll(/<link\b[^>]*>/gi)].map((match) => attributes(match[0]));
-  const canonicals = links.filter((attrs) => attrs.get('rel')?.toLowerCase().split(/\s+/).includes('canonical'));
-  assert.equal(canonicals.length, 1, 'Exactly one canonical required in ' + file);
-  assert.equal(canonicals[0].get('href'), canonical, 'Production canonical in ' + file);
-  assert.ok(!/yogadns/i.test(html), 'Foreign branding in ' + file);
-}
-for (const id of ['main', 'features']) {
-  assert.ok(ids.get('index.html').has(id), 'Homepage anchor required: ' + id);
-}
-assert.ok(!ids.get('index.html').has('protocols'), 'Removed protocol strip must not return');
-assert.ok([...markup(contents.get('index.html')).matchAll(/<img\b[^>]*>/gi)]
-  .some(match => attributes(match[0]).get('src') === '/assets/dns-9ns.jpg'),
-  'Homepage must display the application preview');
-
-assert.ok(publicFiles.some(([source, target]) => source === 'doc/docs/index.html' && target === 'docs/index.html'),
-  'Documentation must build from doc/docs/ and remain at /docs/');
-const docs = markup(contents.get('docs/index.html'));
-const docsTags = [...docs.matchAll(/<[a-z][^>]*>/gi)].map((match) => ({ tag: match[0], attrs: attributes(match[0]) }));
-assert.equal(docsTags.filter(({ tag }) => /^<main\b/i.test(tag)).length, 1, 'Documentation requires one main landmark');
-for (const [tagName, className] of [['header', 'site-header'], ['footer', 'site-footer']]) {
-  assert.ok(docsTags.some(({ tag, attrs }) => new RegExp('^<' + tagName + '\\b', 'i').test(tag)
-    && attrs.get('class')?.split(/\s+/).includes(className)), 'Documentation requires shared ' + tagName);
-}
-assert.ok(docsTags.some(({ tag, attrs }) => /^<link\b/i.test(tag)
-  && attrs.get('rel') === 'stylesheet' && attrs.get('href') === '/assets/site.css'), 'Documentation requires shared stylesheet');
-assert.ok(docsTags.some(({ tag, attrs }) => /^<a\b/i.test(tag)
-  && attrs.get('class')?.split(/\s+/).includes('skip-link') && attrs.get('href') === '#main'), 'Documentation requires skip link');
-assert.ok(docsTags.some(({ tag, attrs }) => /^<a\b/i.test(tag)
-  && attrs.get('href') === '/docs/' && attrs.get('aria-current') === 'page'), 'Documentation navigation must mark current page');
-for (const id of ['main', 'use-cases', 'prevent-dns-leak', 'dnssec-made-easy', 'dns-and-multiple-interfaces',
-  'introduction', 'installation', 'quick-start', 'main-window', 'dns-servers', 'rules', 'pools-and-relays',
-  'dns-servers-import', 'configuration-files-and-logs', 'windows-service-mode', 'kernel-driver', 'building-from-source']) {
-  assert.ok(ids.get('docs/index.html').has(id), 'Documentation anchor required: ' + id);
-}
-
-const pricing = markup(contents.get('pricing/index.html'));
-const mains = [...pricing.matchAll(/<main\b[^>]*>([\s\S]*?)<\/main>/gi)];
-assert.equal(mains.length, 1, 'Pricing requires one main landmark');
-const pricingLinks = [...mains[0][1].matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
-assert.equal(pricingLinks.length, 1, 'Pricing main requires only one release link');
-assert.equal(attributes(pricingLinks[0][1]).get('href'), releases);
-assert.ok(plainText(pricingLinks[0][2]), 'Pricing release link needs visible text');
-assert.equal(plainText(mains[0][1].replace(pricingLinks[0][0], '')), 'Free, Opensource', 'Pricing main wording');
-
-const notFound = [...contents.get('404.html').matchAll(/<meta\b[^>]*>/gi)].map((match) => attributes(match[0]));
-assert.ok(notFound.some((attrs) => attrs.get('name')?.toLowerCase() === 'robots'
-  && attrs.get('content')?.toLowerCase().split(/[\s,]+/).includes('noindex')), '404 must be noindex');
-
-const sitemap = contents.get('sitemap.xml');
-const locations = [...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map((match) => decodeEntities(match[1].trim()));
-assert.deepEqual(locations.sort(), [origin + '/', origin + '/docs/', origin + '/pricing/'].sort(), 'Production sitemap URLs');
-for (const url of locations) checkReference(url, 'sitemap.xml');
-const robots = contents.get('robots.txt');
-const sitemapLines = [...robots.matchAll(/^Sitemap:\s*(\S+)\s*$/gim)].map((match) => match[1]);
-assert.deepEqual(sitemapLines, [origin + '/sitemap.xml'], 'Production robots sitemap');
-assert.ok(/^User-agent:\s*\*\s*$/im.test(robots), 'Robots must address all crawlers');
-for (const url of robots.matchAll(/https?:\/\/[^\s]+/g)) {
-  assert.equal(new URL(url[0]).origin, origin, 'Robots URLs must use the production domain');
-}
-
-console.log('Website checks passed: exact allowlist, source bytes, links/fragments, pricing, canonicals, sitemap and robots.');
+console.log(`Next.js SEO/export checks passed: ${LANGUAGES.length} catalogs, ${LANGUAGES.length * pages.length} routes, localized metadata and social cards, JSON-LD, reciprocal sitemap hreflang, robots, fallback, and RTL.`);
