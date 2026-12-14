@@ -644,7 +644,15 @@
     "docs.text.0351": "Yük dosyaları değiştirildikten sonra kurulum başarısız olursa, otomatik olarak geri alınmaz. Kurulum günlüğünü okuyun, bildirilen hatayı giderin ve ardından yükleyiciyi yeniden çalıştırın. Yeniden deneme tamamlanana kadar kurtarma manifestini saklayın.",
     "docs.text.0352": "Kaldırma ve onarım",
     "docs.text.0353": "Windows’un Yüklü uygulamalar bölümünden kaldırın veya `uninstall.exe /uninstall` komutunu çalıştırın. Ayarların, günlüklerin ve DNS yedeğinin korunması varsayılandır. Yerel kaldırıcı, kayıtlı bileşenleri kaldırmadan önce bağdaştırıcı DNS’ini geri yükler; uyarı bildirirse günlüğünü inceleyin.",
-    "docs.text.0354": "`uninstall.exe /repair` ile onarım, bağdaştırıcı DNS’ini geri yükler ve mevcut yük dosyalarını yeniden çıkarır. Bu işlem fabrika ayarlarına sıfırlama veya sürüm yükseltmesi değildir. Yapılandırma ve bilinmeyen dosyalar korunur."
+    "docs.text.0354": "`uninstall.exe /repair` ile onarım, bağdaştırıcı DNS’ini geri yükler ve mevcut yük dosyalarını yeniden çıkarır. Bu işlem fabrika ayarlarına sıfırlama veya sürüm yükseltmesi değildir. Yapılandırma ve bilinmeyen dosyalar korunur.",
+    "home.text.0057": "Çalışırken görün",
+    "home.text.0058": "9NS arayüzü",
+    "home.text.0059": "Sunucu, kurallar ve etkinlik için tek pencere. Açık kaynak, kayıt gerekmez.",
+    "home.text.0060": "Sorgu günlüğü: sorguları alan adı ve duruma göre süzün",
+    "home.text.0061": "Kurallar yukarıdan aşağıya değerlendirilir; ilk eşleşme geçerlidir",
+    "home.text.0062": "Tüm ekran görüntülerini gör",
+    "home.attr.0002": "Alan adı filtresi, durum açılır menüsü ve Start Engine denetimiyle Query Log sayfasındaki 9NS ana penceresi",
+    "home.attr.0003": "Boş kural tablosu (Name, Hostnames, Action, Details) ve Add Rule, Edit, Delete, Move Up, Move Down denetimlerinin bulunduğu 9NS Rules sayfası"
   },
   "fixedMessages": [
     "docs.fixed.0001",

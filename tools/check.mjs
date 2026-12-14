@@ -203,6 +203,23 @@ for (const { code, direction } of LANGUAGES) {
       assert.equal(jsonLd.license, 'https://www.gnu.org/licenses/agpl-3.0.html', `${code} JSON-LD license`);
       assert.equal(jsonLd.isAccessibleForFree, true, `${code} JSON-LD free access`);
       assert.ok(!('offers' in jsonLd) && !('aggregateRating' in jsonLd) && !('review' in jsonLd), `${code} JSON-LD does not invent offers or ratings`);
+      // Homepage structure: hero -> banner -> features -> proof -> windows -> release -> closing.
+      const sectionOrder = ['hero', 'product-preview', 'features-title', 'proof-title', 'windows-title', 'release-note', 'closing-title'];
+      const sectionPositions = sectionOrder.map((marker) => html.indexOf(marker));
+      assert.ok(sectionPositions.every((position) => position >= 0), `${code} homepage renders every section marker`);
+      assert.deepEqual(sectionPositions, [...sectionPositions].sort((a, b) => a - b), `${code} homepage sections render in hero/proof/features/windows/release order`);
+      assert.match(html, /<figure class="proof-figure">/, `${code} homepage proof section uses figure elements`);
+      assert.ok(html.includes(`href="${pathForLocale(code, 'screenshots')}"`), `${code} homepage links to localized screenshots page`);
+      for (const key of ['home.text.0057', 'home.text.0058', 'home.text.0059', 'home.text.0060', 'home.text.0061', 'home.text.0062', 'home.attr.0002', 'home.attr.0003']) {
+        assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} homepage renders localized ${key}`);
+      }
+      for (const asset of ['main-window.png', 'rules.png']) {
+        const proofImage = (html.match(new RegExp(`<img\\b[^>]*src="/screenshot/${asset}"[^>]*>`)) ?? [])[0];
+        assert.ok(proofImage, `${code} homepage proof image ${asset} is present`);
+        const proofAttrs = parseAttributes(proofImage);
+        assert.equal(proofAttrs.loading, 'lazy', `${code} homepage proof image ${asset} loads lazily`);
+        assert.equal(proofAttrs.decoding, 'async', `${code} homepage proof image ${asset} decodes async`);
+      }
     } else {
       assert.ok(!html.includes('application/ld+json'), `${code} ${page} does not receive mismatched homepage SoftwareApplication schema`);
     }
@@ -258,6 +275,9 @@ const css = await readFile(join(out, 'assets/site.css'), 'utf8');
 assert.match(css, /border-inline-end/);
 assert.match(css, /\.language-select/);
 assert.match(css, /direction: ltr; unicode-bidi: isolate/);
+assert.match(css, /\.proof-grid/, 'Homepage proof grid styles ship in built CSS');
+assert.match(css, /\.release-note/, 'Homepage release strip styles ship in built CSS');
+void css;
 const notFound = await readFile(join(out, '404.html'), 'utf8');
 assert.match(notFound, /noindex/i);
 assert.ok(getCatalog('xx').messages['home.text.0001'], 'Invalid locale catalog lookup falls back to English');

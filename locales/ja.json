@@ -644,7 +644,15 @@
     "notfound.text.0002": "お探しのページはここにはありません。",
     "notfound.text.0003": "アドレスが変更された可能性があります。ホームに戻りましょう。",
     "notfound.text.0004": "ホームに戻る",
-    "notfound.meta.title": "ページが見つかりません - 9NS"
+    "notfound.meta.title": "ページが見つかりません - 9NS",
+    "home.text.0057": "実際の画面を見る",
+    "home.text.0058": "9NS のインターフェース",
+    "home.text.0059": "サーバー、ルール、アクティビティを1つのウィンドウで。オープンソースで、登録は不要です。",
+    "home.text.0060": "クエリログ: ドメインとステータスでクエリを絞り込み",
+    "home.text.0061": "ルールは上から下に評価され、最初に一致したものが優先されます",
+    "home.text.0062": "すべてのスクリーンショットを見る",
+    "home.attr.0002": "ドメインフィルター、ステータスのドロップダウン、Start Engine ボタンを備えたクエリログページの 9NS メインウィンドウ",
+    "home.attr.0003": "空のルールテーブル(Name、Hostnames、Action、Details)と Add Rule、Edit、Delete、Move Up、Move Down のコントロールがある 9NS の Rules ページ"
   },
   "fixedMessages": [
     "docs.fixed.0001",

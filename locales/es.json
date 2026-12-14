@@ -644,7 +644,15 @@
     "notfound.text.0002": "Esa página no está aquí.",
     "notfound.text.0003": "Es posible que la dirección haya cambiado. Vamos a ayudarte a volver al buen camino.",
     "notfound.text.0004": "Volver al inicio",
-    "notfound.meta.title": "Página no encontrada - 9NS"
+    "notfound.meta.title": "Página no encontrada - 9NS",
+    "home.text.0057": "Verlo en acción",
+    "home.text.0058": "La interfaz de 9NS",
+    "home.text.0059": "Una ventana para servidores, reglas y actividad. Código abierto, sin registro.",
+    "home.text.0060": "El registro de consultas: filtra por dominio y estado",
+    "home.text.0061": "Las reglas se evalúan de arriba abajo; la primera coincidencia gana",
+    "home.text.0062": "Ver todas las capturas de pantalla",
+    "home.attr.0002": "Ventana principal de 9NS en la página Query Log, con un filtro de dominio, un desplegable de estado y el control Start Engine",
+    "home.attr.0003": "Página Rules de 9NS con una tabla de reglas vacía (Name, Hostnames, Action, Details) y los controles Add Rule, Edit, Delete, Move Up y Move Down"
   },
   "fixedMessages": [
     "docs.fixed.0001",

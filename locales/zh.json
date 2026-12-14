@@ -644,7 +644,15 @@
     "notfound.text.0002": "此页面不存在。",
     "notfound.text.0003": "地址可能已更改。让我们带您回到正轨。",
     "notfound.text.0004": "返回首页",
-    "notfound.meta.title": "页面未找到 - 9NS"
+    "notfound.meta.title": "页面未找到 - 9NS",
+    "home.text.0057": "实际界面一览",
+    "home.text.0058": "9NS 界面",
+    "home.text.0059": "一个窗口管理服务器、规则与活动。开源，无需注册。",
+    "home.text.0060": "查询日志：按域名和状态筛选查询",
+    "home.text.0061": "规则自上而下评估；首个匹配生效",
+    "home.text.0062": "浏览全部截图",
+    "home.attr.0002": "9NS 主窗口的“查询日志”页面，包含域名过滤器、状态下拉框和“Start Engine”按钮",
+    "home.attr.0003": "9NS“规则”页面，表格为空（Name、Hostnames、Action、Details），并显示 Add Rule、Edit、Delete、Move Up 和 Move Down 控件"
   },
   "fixedMessages": [
     "docs.fixed.0001",

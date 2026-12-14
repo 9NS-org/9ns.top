@@ -72,6 +72,8 @@ try {
     ['/assets/dns-9ns.jpg', 'assets/dns-9ns.jpg', 'image/jpeg'],
     ['/assets/batman.gif', 'assets/batman.gif', 'image/gif'],
     ['/screenshot/Main.jpg', 'screenshot/Main.jpg', 'image/jpeg'],
+    ['/screenshot/main-window.png', 'screenshot/main-window.png', 'image/png'],
+    ['/screenshot/rules.png', 'screenshot/rules.png', 'image/png'],
     ['/screenshot/DNS%20Query%20Inspector.png', 'screenshot/DNS Query Inspector.png', 'image/png'],
     ['/robots.txt', 'robots.txt', 'text/plain'],
     ['/sitemap.xml', 'sitemap.xml', 'xml'],
