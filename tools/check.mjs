@@ -82,6 +82,9 @@ assert.match(english.messages['docs.text.0224'], /quick guide/, 'docs documents 
 assert.match(english.messages['docs.text.0227'], /Select all/, 'docs documents pool member selection');
 assert.match(english.messages['docs.text.0256'], /Markdown, CSV, or TXT/, 'docs documents resolver list import');
 assert.match(english.messages['docs.text.0262'], /footer/, 'docs documents forward-proxy status');
+assert.match(english.messages['docs.text.0330'], /1\.4/, 'release notes mention 1.4');
+assert.match(english.messages['docs.text.0336'], /1\.2\.3/, 'release notes mention 1.2.3');
+assert.match(english.messages['docs.text.0089'], /Typical/, 'installation docs describe Typical and Custom setup');
 
 function allFiles(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
