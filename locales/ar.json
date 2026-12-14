@@ -75,7 +75,7 @@
     "home.text.0053": "نزّل 9NS من إصدارات GitHub. استكشف الشيفرة المصدرية. واجعله ملكك.",
     "home.text.0054": "تنزيل 9NS",
     "home.text.0055": "الإصدار الحالي: 9NS 1.4",
-    "home.text.0056": "استورد قوائم المحللات والمرحلات من Markdown أو CSV أو TXT، وحدد عدة عناصر، وقارن زمن الاستجابة، وتابع مقاييس استعلامات DNS المباشرة في شريط الحالة.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - استعلام DNS وفق قواعدك.",
     "home.meta.description": "عميل DNS ووكيل ومحرك تصفية مفتوح المصدر لنظام Windows. بروتوكولات مشفّرة، وتوجيه مرن، ومجموعات محلّلات، وإمكانية الاطلاع على الاستعلامات.",
     "pricing.text.0001": "صفحة أسعار بلا أسعار.",

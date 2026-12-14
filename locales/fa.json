@@ -75,7 +75,7 @@
     "home.text.0053": "9NS را از GitHub Releases دریافت کنید. کد منبع را بررسی کنید. آن را از آنِ خود کنید.",
     "home.text.0054": "دانلود 9NS",
     "home.text.0055": "نسخهٔ فعلی: 9NS 1.4",
-    "home.text.0056": "فهرست‌های حل‌کننده و رله را از Markdown،‏ CSV یا TXT وارد کنید، چند مورد را انتخاب کنید، زمان تأخیر را مقایسه کنید و معیارهای زندهٔ درخواست‌های DNS را در نوار وضعیت ببینید.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - درخواست‌های DNS با قوانین شما.",
     "home.meta.description": "کلاینت DNS، پراکسی و موتور پالایش متن‌باز برای Windows. پروتکل‌های رمزگذاری‌شده، مسیریابی انعطاف‌پذیر، مجموعه‌های سرورهای حل‌کننده و امکان مشاهدهٔ درخواست‌ها.",
     "pricing.text.0001": "صفحهٔ قیمت‌گذاری بدون قیمت!",

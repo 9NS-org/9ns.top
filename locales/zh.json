@@ -75,7 +75,7 @@
     "home.text.0053": "从 GitHub Releases 获取 9NS。探索源代码，让它成为你的工具。",
     "home.text.0054": "下载 9NS",
     "home.text.0055": "当前版本：9NS 1.4",
-    "home.text.0056": "从 Markdown、CSV 或 TXT 导入解析器和中继列表，勾选多个条目、比较延迟，并在状态栏查看实时查询指标。",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - DNS 查询，由你做主。",
     "home.meta.description": "适用于 Windows 的开源 DNS 客户端、代理和过滤引擎。支持加密协议、灵活路由、解析器池和查询可视化。",
     "pricing.text.0001": "一张没有价格的价格页。",

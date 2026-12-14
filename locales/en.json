@@ -75,7 +75,7 @@
     "home.text.0053": "Get 9NS from GitHub Releases. Explore the source. Make it yours.",
     "home.text.0054": "Download 9NS",
     "home.text.0055": "Current version: 9NS 1.4",
-    "home.text.0056": "Import resolver and relay lists from Markdown, CSV, or TXT; select multiple entries, compare latency results, and monitor live query metrics in the status bar.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - DNS Query in Your rules.",
     "home.meta.description": "An open-source DNS client, proxy, and filtering engine for Windows. Encrypted protocols, flexible routing, resolver pools, and query visibility.",
     "pricing.text.0001": "A pricing page with no price tags.",

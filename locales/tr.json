@@ -75,7 +75,7 @@
     "home.text.0053": "9NS’yi GitHub Releases sayfasından indirin. Kaynak kodunu inceleyin. İstediğiniz gibi kullanın.",
     "home.text.0054": "9NS'yi indirin",
     "home.text.0055": "Güncel sürüm: 9NS 1.4",
-    "home.text.0056": "Markdown, CSV veya TXT biçimindeki çözümleyici ve aktarıcı listelerini içe aktarın, birden fazla girdi seçin, gecikme sürelerini karşılaştırın ve durum çubuğundan canlı DNS sorgu ölçümlerini izleyin.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - DNS sorgularınızı kendi kurallarınıza göre yönetin.",
     "home.meta.description": "Windows için açık kaynaklı DNS istemcisi, proxy ve filtreleme motoru. Şifreli protokoller, esnek yönlendirme, çözümleyici havuzları ve sorgu görünürlüğü.",
     "pricing.text.0001": "Fiyat etiketi olmayan fiyat sayfası.",

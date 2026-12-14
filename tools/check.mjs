@@ -72,6 +72,8 @@ for (const { code, direction } of LANGUAGES) {
   }
 }
 
+assert.match(english.messages['home.text.0056'], /tabbed pages/, 'English 1.4 release note mentions settings tabs');
+
 function allFiles(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
     const paths = await Promise.all(entries.map(async (entry) => {

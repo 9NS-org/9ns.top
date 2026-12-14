@@ -75,7 +75,7 @@
     "home.text.0053": "Dapatkan 9NS daripada GitHub Releases. Terokai kod sumber. Jadikannya milik anda.",
     "home.text.0054": "Muat turun 9NS",
     "home.text.0055": "Versi semasa: 9NS 1.4",
-    "home.text.0056": "Import senarai resolver dan relay daripada Markdown, CSV atau TXT, pilih berbilang entri, bandingkan kependaman dan pantau metrik pertanyaan DNS secara langsung pada bar status.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - Pertanyaan DNS mengikut Peraturan Anda.",
     "home.meta.description": "Klien DNS, proksi dan enjin penapisan sumber terbuka untuk Windows. Protokol tersulit, penghalaan fleksibel, kumpulan peleraian dan keterlihatan pertanyaan.",
     "pricing.text.0001": "Halaman harga tanpa tanda harga.",

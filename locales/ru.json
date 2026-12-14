@@ -75,7 +75,7 @@
     "home.text.0053": "Скачайте 9NS в разделе GitHub Releases. Изучите исходный код. Настройте программу под себя.",
     "home.text.0054": "Скачать 9NS",
     "home.text.0055": "Текущая версия: 9NS 1.4",
-    "home.text.0056": "Импортируйте списки резолверов и ретрансляторов из Markdown, CSV или TXT, выбирайте несколько записей, сравнивайте задержки и следите за показателями DNS-запросов в строке состояния.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS , DNS-запросы по вашим правилам.",
     "home.meta.description": "Открытый DNS-клиент, прокси и механизм фильтрации для Windows. Зашифрованные протоколы, гибкая маршрутизация, пулы DNS-резолверов и наглядность DNS-запросов.",
     "pricing.text.0001": "Страница цен без ценников.",

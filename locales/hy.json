@@ -75,7 +75,7 @@
     "home.text.0053": "Ստացեք 9NS-ը GitHub Releases-ից։ Ուսումնասիրեք սկզբնական կոդը։ Դարձրեք այն ձերը։",
     "home.text.0054": "Ներբեռնել 9NS",
     "home.text.0055": "Ընթացիկ տարբերակ՝ 9NS 1.4",
-    "home.text.0056": "Ներմուծեք լուծիչների և ռելեների ցուցակներ Markdown, CSV կամ TXT ձևաչափերով, ընտրեք մի քանի տարր, համեմատեք ուշացումը և հետևեք DNS հարցումների ընթացիկ ցուցանիշներին կարգավիճակի տողում։",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - DNS հարցումը՝ ձեր կանոններով։",
     "home.meta.description": "Windows-ի համար բաց կոդով DNS հաճախորդ, պրոքսի և զտման շարժիչ։ Գաղտնագրված արձանագրություններ, ճկուն երթուղավորում, լուծիչների լողավազաններ և հարցումների տեսանելիություն։",
     "pricing.text.0001": "Գների էջ՝ առանց գների։",

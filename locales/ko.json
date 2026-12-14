@@ -75,7 +75,7 @@
     "home.text.0053": "GitHub 릴리스에서 9NS를 받으세요. 소스를 탐색해 보세요. 그것을 당신의 것으로 만드십시오.",
     "home.text.0054": "9NS 다운로드",
     "home.text.0055": "현재 버전: 9NS 1.4",
-    "home.text.0056": "Markdown, CSV 또는 TXT 형식의 리졸버 및 릴레이 목록을 가져오고, 여러 항목을 선택해 지연 시간을 비교하며, 상태 표시줄에서 실시간 DNS 쿼리 지표를 확인하세요.",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - 귀하의 규칙에 DNS 쿼리가 있습니다.",
     "home.meta.description": "Windows용 오픈 소스 DNS 클라이언트, 프록시 및 필터링 엔진입니다. 암호화된 프로토콜, 유연한 라우팅, 확인자 풀 및 쿼리 가시성.",
     "pricing.text.0001": "가격표가 없는 가격 페이지.",

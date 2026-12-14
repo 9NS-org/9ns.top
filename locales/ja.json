@@ -75,7 +75,7 @@
     "home.text.0053": "GitHub Releasesから9NSを入手。ソースを調べ、自分好みに活用できます。",
     "home.text.0054": "9NSをダウンロード",
     "home.text.0055": "現在のバージョン：9NS 1.4",
-    "home.text.0056": "Markdown、CSV、TXT形式のリゾルバーとリレーのリストをインポートし、複数の項目を選択して応答時間を比較できます。ステータスバーでDNSクエリのライブ指標も確認できます。",
+    "home.text.0056": "Settings now uses tabbed pages, the Log is searchable, and the Query Inspector exports full details as UTF-8 text. Pool members show check marks, the routing guide reopens on demand, and forward-proxy status appears in the footer.",
     "home.meta.title": "9NS - DNSクエリを、あなたのルールで。",
     "home.meta.description": "Windows向けのオープンソースDNSクライアント、プロキシ、フィルタリングエンジン。暗号化プロトコル、柔軟なルーティング、リゾルバープール、クエリの可視化に対応します。",
     "pricing.text.0001": "値札のない料金ページ。",
