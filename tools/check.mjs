@@ -56,6 +56,13 @@ for (const { code, direction } of LANGUAGES) {
   assert.equal(catalog.direction, direction, `${code} direction`);
   assert.deepEqual(Object.keys(catalog.messages).sort(), Object.keys(english.messages).sort(), `${code} message keys`);
   assert.deepEqual(catalog.fixedMessages, english.fixedMessages, `${code} fixed message key list`);
+  assert.match(catalog.messages['home.text.0055'], /9NS 1\.4/, `${code} homepage shows the current version`);
+  for (const key of ['docs.text.0019', 'docs.text.0329']) {
+    assert.match(catalog.messages[key], /1\.4/, `${code} ${key} shows the current version`);
+  }
+  for (const key of ['docs.fixed.0027', 'docs.fixed.0033']) {
+    assert.match(catalog.messages[key], /1\.4/, `${code} ${key} uses the current installer`);
+  }
   for (const key of english.fixedMessages) {
     assert.equal(catalog.messages[key], english.messages[key], `${code} invariant value ${key}`);
   }
