@@ -213,7 +213,7 @@ for (const { code, direction } of LANGUAGES) {
       for (const key of ['home.text.0057', 'home.text.0058', 'home.text.0059', 'home.text.0060', 'home.text.0061', 'home.text.0062', 'home.attr.0002', 'home.attr.0003']) {
         assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} homepage renders localized ${key}`);
       }
-      for (const asset of ['main-window.png', 'rules.png']) {
+      for (const asset of ['main.png', 'rules.png']) {
         const proofImage = (html.match(new RegExp(`<img\\b[^>]*src="/screenshot/${asset}"[^>]*>`)) ?? [])[0];
         assert.ok(proofImage, `${code} homepage proof image ${asset} is present`);
         const proofAttrs = parseAttributes(proofImage);
@@ -222,6 +222,15 @@ for (const { code, direction } of LANGUAGES) {
       }
     } else {
       assert.ok(!html.includes('application/ld+json'), `${code} ${page} does not receive mismatched homepage SoftwareApplication schema`);
+    }
+
+    if (page === 'screenshots') {
+      for (const asset of ['main.png', 'rules.png', 'servers%26pools.png', 'setting.png', 'logs.png']) {
+        assert.ok(html.includes(`src="/screenshot/${asset}"`), `${code} screenshots page shows ${asset}`);
+      }
+      for (const asset of ['Main.jpg', 'Setting.jpg', 'First%20Start%20Wizard.jpg', 'main-window.png']) {
+        assert.ok(!html.includes(asset), `${code} screenshots page drops the retired ${asset}`);
+      }
     }
 
     if (code !== 'en') {
