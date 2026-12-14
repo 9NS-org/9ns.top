@@ -78,6 +78,10 @@ assert.equal(english.messages['docs.fixed.0063'], 'Ctrl+5', 'docs uses Ctrl+5 as
 assert.match(english.messages['docs.text.0164'], /General, DNS, Proxies and Windows Service tabs/, 'docs describes Settings tabs');
 assert.match(english.messages['docs.text.0166'], /searchable/, 'docs describes the searchable Log');
 assert.match(english.messages['docs.text.0168'], /Export/, 'docs documents Query Inspector export');
+assert.match(english.messages['docs.text.0224'], /quick guide/, 'docs documents the routing quick guide');
+assert.match(english.messages['docs.text.0227'], /Select all/, 'docs documents pool member selection');
+assert.match(english.messages['docs.text.0256'], /Markdown, CSV, or TXT/, 'docs documents resolver list import');
+assert.match(english.messages['docs.text.0262'], /footer/, 'docs documents forward-proxy status');
 
 function allFiles(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
