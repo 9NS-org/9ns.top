@@ -4,6 +4,7 @@ import LocaleSelector, { LocalePreferenceRedirect } from './locale-selector.jsx'
 
 const GITHUB_URL = 'https://github.com/9NS-org/9ns';
 const RELEASES_URL = `${GITHUB_URL}/releases`;
+const TELEGRAM_URL = 'https://t.me/dns9ns';
 
 export default function SiteFrame({ locale, page, children }) {
   const text = (key) => getMessage(locale, key);
@@ -75,6 +76,7 @@ export default function SiteFrame({ locale, page, children }) {
               <a href={pathForLocale(locale, 'docs')}>{text('site.nav.documentation')}</a>
               <a href={GITHUB_URL}>{text('site.footer.source')}</a>
               <a href={RELEASES_URL}>{text('site.footer.releases')}</a>
+              <a href={TELEGRAM_URL}>{text('site.footer.telegram')}</a>
             </nav>
           </div>
           <div className="footer-bottom">

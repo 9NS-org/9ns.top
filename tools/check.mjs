@@ -109,12 +109,13 @@ for (const { code, direction } of LANGUAGES) {
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer, `${code} ${page} renders the shared footer`);
     assert.ok(!html.includes('github.com/amini8/9ns'), `${code} ${page} uses the canonical 9NS-org repository`);
+    assert.ok(footer.includes('href="https://t.me/dns9ns"'), `${code} ${page} links to the Telegram channel`);
     assert.match(footer, /class="[^"]*\bfooter-shell\b/, `${code} ${page} uses the modern footer shell`);
     const footerBrand = footer.match(/<a\b[^>]*class="[^"]*\bfooter-brand\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
     assert.ok(footerBrand, `${code} ${page} renders a footer brand mark`);
     assert.match(footerBrand, /src="\/assets\/9ns-wordmark-light\.svg"/, `${code} ${page} uses the dedicated footer wordmark`);
     assert.doesNotMatch(footerBrand, /9ns-nodes\.svg|<span/, `${code} ${page} avoids the illustration and duplicate wordmark`);
-    for (const key of ['home.text.0001', 'site.footer.explore', 'site.footer.resources', 'site.footer.openSource', 'site.footer.license']) {
+    for (const key of ['home.text.0001', 'site.footer.explore', 'site.footer.resources', 'site.footer.telegram', 'site.footer.openSource', 'site.footer.license']) {
       assert.ok(footer.includes(catalog.messages[key]), `${code} ${page} renders localized footer ${key}`);
     }
     for (const linkedPage of ['pricing', 'docs', 'screenshots']) {
