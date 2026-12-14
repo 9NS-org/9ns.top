@@ -598,7 +598,7 @@
     "docs.text.0343": "9NS 是免费开源软件，采用",
     "docs.text.0344": "GNU Affero 通用公共许可证第 3.0 版",
     "docs.text.0345": "授权。\n    源代码、问题反馈和贡献：",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": "。",
     "docs.text.0348": "安装程序默认设置与恢复",
     "docs.text.0349": "全新安装默认会创建桌面和开始菜单快捷方式，但除非你主动选择启用，否则不会启用后台服务和内核 DNS 防护。安装程序不会启用测试签名、禁用 Secure Boot 或重启 Windows。",

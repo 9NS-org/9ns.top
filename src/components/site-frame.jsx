@@ -2,7 +2,7 @@ import { getMessage, LANGUAGES } from '../i18n/catalogs.js';
 import { pathForLocale } from '../i18n/routing.js';
 import LocaleSelector, { LocalePreferenceRedirect } from './locale-selector.jsx';
 
-const GITHUB_URL = 'https://github.com/amini8/9ns';
+const GITHUB_URL = 'https://github.com/9NS-org/9ns';
 const RELEASES_URL = `${GITHUB_URL}/releases`;
 
 export default function SiteFrame({ locale, page, children }) {

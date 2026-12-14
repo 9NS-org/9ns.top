@@ -598,7 +598,7 @@
     "docs.text.0343": "9NS est un logiciel libre et open source distribué sous les termes de la licence",
     "docs.text.0344": "GNU Affero General Public License v3.0",
     "docs.text.0345": ".\nCode source, problèmes et contributions :",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": ".",
     "docs.text.0348": "Options par défaut de l’installation et récupération",
     "docs.text.0349": "Lors d’une nouvelle installation, les raccourcis sur le Bureau et dans le menu Démarrer sont sélectionnés par défaut, mais le service en arrière-plan et le pilote de protection DNS au niveau du noyau restent désactivés, sauf si vous choisissez de les activer. Le programme d’installation n’active pas la signature de test, ne désactive pas Secure Boot et ne redémarre pas Windows.",

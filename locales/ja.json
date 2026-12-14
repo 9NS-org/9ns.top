@@ -598,7 +598,7 @@
     "docs.text.0343": "9NSは、次のライセンスで提供される無料のオープンソースソフトウェアです:",
     "docs.text.0344": "GNU Affero General Public License v3.0",
     "docs.text.0345": "。\n    ソースコード、課題、貢献はこちら:",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": "。",
     "docs.text.0348": "インストーラーの既定動作と復旧",
     "docs.text.0349": "新規インストールでは、デスクトップとスタート メニューのショートカットが既定で選択されます。一方、バックグラウンドサービスとカーネルDNSガードは、明示的に選択しない限り無効のままです。セットアップによってテスト署名が有効になったり、Secure Bootが無効になったり、Windowsが再起動されたりすることはありません。",

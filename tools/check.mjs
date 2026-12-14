@@ -108,6 +108,7 @@ for (const { code, direction } of LANGUAGES) {
     assert.ok(!html.includes('{{'), `${code} ${page} contains unresolved template marker`);
     const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer, `${code} ${page} renders the shared footer`);
+    assert.ok(!html.includes('github.com/amini8/9ns'), `${code} ${page} uses the canonical 9NS-org repository`);
     assert.match(footer, /class="[^"]*\bfooter-shell\b/, `${code} ${page} uses the modern footer shell`);
     const footerBrand = footer.match(/<a\b[^>]*class="[^"]*\bfooter-brand\b[^>]*>([\s\S]*?)<\/a>/)?.[1];
     assert.ok(footerBrand, `${code} ${page} renders a footer brand mark`);
@@ -155,7 +156,7 @@ for (const { code, direction } of LANGUAGES) {
       for (const key of ['pricing.text.0001', 'pricing.text.0013', 'pricing.text.0015', 'pricing.text.0019']) {
         assert.ok(html.includes(catalog.messages[key]), `${code} pricing renders localized ${key}`);
       }
-      assert.ok(html.includes('href="https://github.com/amini8/9ns/releases"'), `${code} pricing links to verified releases`);
+      assert.ok(html.includes('href="https://github.com/9NS-org/9ns/releases"'), `${code} pricing links to verified releases`);
     }
 
     if (page === 'home') {
@@ -175,8 +176,8 @@ for (const { code, direction } of LANGUAGES) {
       assert.equal(jsonLd.operatingSystem, 'Windows 10 and Windows 11', `${code} JSON-LD operating system`);
       assert.equal(jsonLd.description, description, `${code} JSON-LD localized description`);
       assert.equal(jsonLd.url, canonical, `${code} JSON-LD localized URL`);
-      assert.equal(jsonLd.downloadUrl, 'https://github.com/amini8/9ns/releases', `${code} JSON-LD verified download URL`);
-      assert.deepEqual(jsonLd.sameAs, ['https://github.com/amini8/9ns'], `${code} JSON-LD official source repository`);
+      assert.equal(jsonLd.downloadUrl, 'https://github.com/9NS-org/9ns/releases', `${code} JSON-LD verified download URL`);
+      assert.deepEqual(jsonLd.sameAs, ['https://github.com/9NS-org/9ns'], `${code} JSON-LD official source repository`);
       assert.equal(jsonLd.license, 'https://www.gnu.org/licenses/agpl-3.0.html', `${code} JSON-LD license`);
       assert.equal(jsonLd.isAccessibleForFree, true, `${code} JSON-LD free access`);
       assert.ok(!('offers' in jsonLd) && !('aggregateRating' in jsonLd) && !('review' in jsonLd), `${code} JSON-LD does not invent offers or ratings`);

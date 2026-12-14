@@ -598,7 +598,7 @@
     "docs.text.0343": "9NS ist freie und quelloffene Software unter der Lizenz",
     "docs.text.0344": "GNU Affero General Public License v3.0",
     "docs.text.0345": ".\n    Quellcode, Issues und Beiträge:",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": ".",
     "docs.text.0348": "Standardeinstellungen des Installationsprogramms und Wiederherstellung",
     "docs.text.0349": "Bei Neuinstallationen sind Verknüpfungen auf dem Desktop und im Startmenü standardmäßig ausgewählt. Der Hintergrunddienst und der DNS-Kernelschutz bleiben jedoch deaktiviert, sofern Sie sie nicht ausdrücklich aktivieren. Das Setup aktiviert weder den Testsignaturmodus noch deaktiviert es Secure Boot oder startet Windows neu.",

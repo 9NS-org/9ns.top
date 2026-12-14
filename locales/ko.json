@@ -598,7 +598,7 @@
     "docs.text.0343": "9NS는 무료 오픈 소스 소프트웨어입니다.",
     "docs.text.0344": "GNU Affero 일반 공중 라이선스 v3.0",
     "docs.text.0345": ". 소스 코드, 문제 및 기여:",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": ".",
     "docs.text.0348": "설치 기본값 및 복구",
     "docs.text.0349": "새로 설치할 때는 기본적으로 바탕 화면 및 시작 메뉴 바로 가기를 선택하지만, 사용자가 직접 선택하지 않는 한 백그라운드 서비스와 커널 DNS 가드는 비활성화된 상태로 둡니다. 설치 프로그램은 테스트 서명을 활성화하거나 Secure Boot를 비활성화하지 않으며, Windows를 다시 시작하지도 않습니다.",

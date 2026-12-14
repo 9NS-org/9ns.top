@@ -598,7 +598,7 @@
     "docs.text.0343": "9NS es software gratuito y de código abierto, con licencia bajo la",
     "docs.text.0344": "GNU Affero General Public License v3.0",
     "docs.text.0345": ".\n    Código fuente, incidencias y contribuciones:",
-    "docs.text.0346": "github.com/amini8/9ns",
+    "docs.text.0346": "github.com/9NS-org/9ns",
     "docs.text.0347": ".",
     "docs.text.0348": "Opciones predeterminadas del instalador y recuperación",
     "docs.text.0349": "En las instalaciones nuevas, se seleccionan de forma predeterminada los accesos directos al escritorio y al menú Inicio, pero el servicio en segundo plano y el protector DNS del kernel permanecen desactivados, salvo que los actives. El instalador no habilita la firma de prueba, no desactiva Secure Boot ni reinicia Windows.",
