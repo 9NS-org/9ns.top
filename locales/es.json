@@ -73,6 +73,8 @@
     "home.text.0052": "Toma el control de la próxima consulta.",
     "home.text.0053": "Obtén 9NS en GitHub Releases. Explora el código fuente. Hazlo tuyo.",
     "home.text.0054": "Descargar 9NS",
+    "home.text.0055": "Versión actual: 9NS 1.3.1",
+    "home.text.0056": "Importa listas de resolutores y relés en Markdown, CSV o TXT, selecciona varias entradas, compara latencias y consulta las métricas DNS en tiempo real en la barra de estado.",
     "home.meta.title": "9NS - Consultas DNS a tu manera.",
     "home.meta.description": "Cliente DNS, proxy y motor de filtrado de código abierto para Windows. Protocolos cifrados, enrutamiento flexible, grupos de resolutores y consultas visibles.",
     "pricing.text.0001": "Una página de precios sin precios.",
