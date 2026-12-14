@@ -73,6 +73,11 @@ for (const { code, direction } of LANGUAGES) {
 }
 
 assert.match(english.messages['home.text.0056'], /tabbed pages/, 'English 1.4 release note mentions settings tabs');
+assert.match(english.messages['docs.text.0151'], /five pages/, 'docs says five configuration pages');
+assert.equal(english.messages['docs.fixed.0063'], 'Ctrl+5', 'docs uses Ctrl+5 as the last page shortcut');
+assert.match(english.messages['docs.text.0164'], /General, DNS, Proxies and Windows Service tabs/, 'docs describes Settings tabs');
+assert.match(english.messages['docs.text.0166'], /searchable/, 'docs describes the searchable Log');
+assert.match(english.messages['docs.text.0168'], /Export/, 'docs documents Query Inspector export');
 
 function allFiles(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
