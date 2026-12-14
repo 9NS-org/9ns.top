@@ -647,11 +647,11 @@
     "docs.text.0354": "Membaiki dengan `uninstall.exe /repair` akan memulihkan DNS penyesuai dan mengekstrak semula payload sedia ada. Ini bukan tetapan semula kilang atau naik taraf versi. Konfigurasi dan fail yang tidak dikenali dikekalkan.",
     "home.text.0057": "Lihat dalam tindakan",
     "home.text.0058": "Antara muka 9NS",
-    "home.text.0059": "Satu tetingkap untuk pelayan, peraturan dan aktiviti. Sumber terbuka, tanpa pendaftaran.",
+    "home.text.0059": "Satu tetingkap untuk pelayan, peraturan dan aktiviti. Sumber terbuka, tanpa perlu pendaftaran.",
     "home.text.0060": "Log pertanyaan: tapis pertanyaan mengikut domain dan status",
     "home.text.0061": "Peraturan dinilai dari atas ke bawah; padanan pertama menang",
     "home.text.0062": "Layari semua tangkapan skrin",
-    "home.attr.0002": "Tetingkap utama 9NS pada halaman Query Log, dengan penapis domain, lungsur status dan kawalan Start Engine",
+    "home.attr.0002": "Tetingkap utama 9NS pada halaman Query Log, dengan penapis domain, menu lungsur status dan butang Start Engine",
     "home.attr.0003": "Halaman Rules 9NS dengan jadual peraturan kosong (Name, Hostnames, Action, Details) dan kawalan Add Rule, Edit, Delete, Move Up dan Move Down"
   },
   "fixedMessages": [

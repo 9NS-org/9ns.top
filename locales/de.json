@@ -651,8 +651,8 @@
     "home.text.0060": "Das Query Log: Abfragen nach Domain und Status filtern",
     "home.text.0061": "Regeln werden von oben nach unten ausgewertet; der erste Treffer gewinnt",
     "home.text.0062": "Alle Screenshots ansehen",
-    "home.attr.0002": "9NS-Hauptfenster auf der Seite „Query Log„ mit Domainfilter, Status-Dropdown und Schaltfläche „Start Engine„",
-    "home.attr.0003": "9NS-Seite „Rules„ mit leerer Regeltabelle (Name, Hostnames, Action, Details) und den Steuerelementen Add Rule, Edit, Delete, Move Up und Move Down"
+    "home.attr.0002": "9NS-Hauptfenster auf der Seite „Query Log“ mit Domainfilter, Status-Dropdown und Schaltfläche „Start Engine“",
+    "home.attr.0003": "9NS-Seite „Rules“ mit leerer Regeltabelle (Name, Hostnames, Action, Details) und den Steuerelementen „Add Rule“, „Edit“, „Delete“, „Move Up“ und „Move Down“"
   },
   "fixedMessages": [
     "docs.fixed.0001",

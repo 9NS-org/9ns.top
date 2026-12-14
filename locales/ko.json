@@ -651,7 +651,7 @@
     "home.text.0060": "쿼리 로그: 도메인 및 상태별 쿼리 필터링",
     "home.text.0061": "규칙은 위에서 아래로 평가됩니다. 첫 번째 일치 항목이 적용됩니다",
     "home.text.0062": "모든 스크린샷 보기",
-    "home.attr.0002": "도메인 필터, 상태 드롭다운, Start Engine 컨트롤이 있는 쿼리 로그 페이지의 9NS 기본 창",
+    "home.attr.0002": "도메인 필터, 상태 드롭다운, Start Engine 버튼이 있는 쿼리 로그 페이지의 9NS 기본 창",
     "home.attr.0003": "빈 규칙 테이블(Name, Hostnames, Action, Details)과 Add Rule, Edit, Delete, Move Up, Move Down 컨트롤이 있는 9NS Rules 페이지"
   },
   "fixedMessages": [

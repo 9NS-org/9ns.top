@@ -651,8 +651,8 @@
     "home.text.0060": "Sorgu günlüğü: sorguları alan adı ve duruma göre süzün",
     "home.text.0061": "Kurallar yukarıdan aşağıya değerlendirilir; ilk eşleşme geçerlidir",
     "home.text.0062": "Tüm ekran görüntülerini gör",
-    "home.attr.0002": "Alan adı filtresi, durum açılır menüsü ve Start Engine denetimiyle Query Log sayfasındaki 9NS ana penceresi",
-    "home.attr.0003": "Boş kural tablosu (Name, Hostnames, Action, Details) ve Add Rule, Edit, Delete, Move Up, Move Down denetimlerinin bulunduğu 9NS Rules sayfası"
+    "home.attr.0002": "Alan adı filtresi, durum açılır menüsü ve Start Engine düğmesiyle Query Log sayfasındaki 9NS ana penceresi",
+    "home.attr.0003": "Boş kural tablosu (Name, Hostnames, Action, Details) ve „Add Rule“, „Edit“, „Delete“, „Move Up“, „Move Down“ denetimlerinin bulunduğu 9NS Rules sayfası"
   },
   "fixedMessages": [
     "docs.fixed.0001",
