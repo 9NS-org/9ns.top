@@ -14,7 +14,7 @@ export default function SiteFrame({ locale, page, children }) {
     '@type': 'SoftwareApplication',
     name: '9NS',
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Windows 10 and Windows 11',
+    operatingSystem: 'Windows 10, Windows 11 and Linux',
     description: text('home.meta.description'),
     url: `https://9ns.top${homePath}`,
     downloadUrl: RELEASES_URL,

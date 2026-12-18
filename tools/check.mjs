@@ -56,12 +56,12 @@ for (const { code, direction } of LANGUAGES) {
   assert.equal(catalog.direction, direction, `${code} direction`);
   assert.deepEqual(Object.keys(catalog.messages).sort(), Object.keys(english.messages).sort(), `${code} message keys`);
   assert.deepEqual(catalog.fixedMessages, english.fixedMessages, `${code} fixed message key list`);
-  assert.match(catalog.messages['home.text.0055'], /9NS 1\.4/, `${code} homepage shows the current version`);
+  assert.match(catalog.messages['home.text.0055'], /9NS 1\.5\.4/, `${code} homepage shows the current version`);
   for (const key of ['docs.text.0019', 'docs.text.0329']) {
-    assert.match(catalog.messages[key], /1\.4/, `${code} ${key} shows the current version`);
+    assert.match(catalog.messages[key], /1\.5\.4/, `${code} ${key} shows the current version`);
   }
   for (const key of ['docs.fixed.0027', 'docs.fixed.0033']) {
-    assert.match(catalog.messages[key], /1\.4/, `${code} ${key} uses the current installer`);
+    assert.match(catalog.messages[key], /1\.5\.4/, `${code} ${key} uses the current installer`);
   }
   for (const key of english.fixedMessages) {
     assert.equal(catalog.messages[key], english.messages[key], `${code} invariant value ${key}`);
@@ -72,9 +72,9 @@ for (const { code, direction } of LANGUAGES) {
   }
 }
 
-assert.match(english.messages['home.text.0056'], /tabbed pages/, 'English 1.4 release note mentions settings tabs');
-assert.match(english.messages['docs.text.0151'], /five pages/, 'docs says five configuration pages');
-assert.equal(english.messages['docs.fixed.0063'], 'Ctrl+5', 'docs uses Ctrl+5 as the last page shortcut');
+assert.match(english.messages['home.text.0056'], /three-destination sidebar/, 'English 1.5.4 release note mentions the sidebar rework');
+assert.match(english.messages['docs.text.0151'], /three destinations/, 'docs says three navigation destinations');
+assert.equal(english.messages['docs.fixed.0063'], 'Ctrl+6', 'docs uses Ctrl+6 as the last tab shortcut');
 assert.match(english.messages['docs.text.0164'], /General, DNS, Proxies and Windows Service tabs/, 'docs describes Settings tabs');
 assert.match(english.messages['docs.text.0166'], /searchable/, 'docs describes the searchable Log');
 assert.match(english.messages['docs.text.0168'], /Export/, 'docs documents Query Inspector export');
@@ -82,7 +82,10 @@ assert.match(english.messages['docs.text.0224'], /quick guide/, 'docs documents 
 assert.match(english.messages['docs.text.0227'], /Select all/, 'docs documents pool member selection');
 assert.match(english.messages['docs.text.0256'], /Markdown, CSV, or TXT/, 'docs documents resolver list import');
 assert.match(english.messages['docs.text.0262'], /footer/, 'docs documents forward-proxy status');
-assert.match(english.messages['docs.text.0330'], /1\.4/, 'release notes mention 1.4');
+assert.match(english.messages['docs.text.0392'], /1\.5\.4/, 'release notes mention 1.5.4');
+  assert.match(english.messages['docs.text.0330'], /1\.4/, 'release notes keep the 1.4 entry');
+  assert.match(english.messages['docs.text.0360'], /Linux Service Mode/, 'docs document the Linux service');
+  assert.match(english.messages['docs.text.0375'], /payload size/, 'docs document per-upstream EDNS options');
 assert.match(english.messages['docs.text.0336'], /1\.2\.3/, 'release notes mention 1.2.3');
 assert.match(english.messages['docs.text.0089'], /Typical/, 'installation docs describe Typical and Custom setup');
 
@@ -195,7 +198,7 @@ for (const { code, direction } of LANGUAGES) {
       assert.equal(jsonLd['@type'], 'SoftwareApplication', `${code} JSON-LD type`);
       assert.equal(jsonLd.name, '9NS', `${code} JSON-LD name`);
       assert.equal(jsonLd.applicationCategory, 'UtilitiesApplication', `${code} JSON-LD application category`);
-      assert.equal(jsonLd.operatingSystem, 'Windows 10 and Windows 11', `${code} JSON-LD operating system`);
+      assert.equal(jsonLd.operatingSystem, 'Windows 10, Windows 11 and Linux', `${code} JSON-LD operating system`);
       assert.equal(jsonLd.description, description, `${code} JSON-LD localized description`);
       assert.equal(jsonLd.url, canonical, `${code} JSON-LD localized URL`);
       assert.equal(jsonLd.downloadUrl, 'https://github.com/9NS-org/9ns/releases', `${code} JSON-LD verified download URL`);
@@ -213,7 +216,7 @@ for (const { code, direction } of LANGUAGES) {
       for (const key of ['home.text.0057', 'home.text.0058', 'home.text.0059', 'home.text.0060', 'home.text.0061', 'home.text.0062', 'home.attr.0002', 'home.attr.0003']) {
         assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} homepage renders localized ${key}`);
       }
-      for (const asset of ['main.png', 'rules.png']) {
+      for (const asset of ['main.png', 'Query%20Log.png']) {
         const proofImage = (html.match(new RegExp(`<img\\b[^>]*src="/screenshot/${asset}"[^>]*>`)) ?? [])[0];
         assert.ok(proofImage, `${code} homepage proof image ${asset} is present`);
         const proofAttrs = parseAttributes(proofImage);
@@ -225,10 +228,10 @@ for (const { code, direction } of LANGUAGES) {
     }
 
     if (page === 'screenshots') {
-      for (const asset of ['main.png', 'rules.png', 'servers%26pools.png', 'setting.png', 'logs.png']) {
+      for (const asset of ['main.png', 'First%20Start%20Wizard.png', 'Query%20Log.png', 'DNS%20Query%20Inspector.png', 'Add%20DNS%20Server.png', 'Add%20DNS%20Server%20Pool.png', 'Add%20Routing%20Rule.png', 'Public%20DNS%20Resolvers%20%26%20Anonymized%20Relays%20Browser.png', 'Setting-General.png', 'Setting-DNS.png', 'Setting-Proxies.png', 'Setting-Windows%20Service.png']) {
         assert.ok(html.includes(`src="/screenshot/${asset}"`), `${code} screenshots page shows ${asset}`);
       }
-      for (const asset of ['Main.jpg', 'Setting.jpg', 'First%20Start%20Wizard.jpg', 'main-window.png']) {
+      for (const asset of ['rules.png', 'servers%26pools.png', 'setting.png', 'logs.png', 'Add%20DNS%20Server.jpg', 'Add%20DNS%20Server%20Poll.jpg', 'DNS%20Query%20Inspector%20HEX.png', 'Public%20Resolver%20and%20Realy.jpg']) {
         assert.ok(!html.includes(asset), `${code} screenshots page drops the retired ${asset}`);
       }
     }

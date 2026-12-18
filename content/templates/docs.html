@@ -20,6 +20,7 @@
     <a href="#forward-proxy">{{docs.text.0014}}</a>
     <a href="#configuration-files-and-logs">{{docs.text.0015}}</a>
     <a href="#windows-service-mode">{{docs.text.0016}}</a>
+    <a href="#linux-service-mode">{{docs.text.0360}}</a>
     <a href="#kernel-driver">{{docs.text.0017}}</a>
     <a href="#building-from-source">{{docs.text.0018}}</a>
     <a href="#release-notes">{{docs.text.0019}}</a>
@@ -54,6 +55,7 @@
     <a href="#forward-proxy">{{docs.text.0014}}</a>
     <a href="#configuration-files-and-logs">{{docs.text.0015}}</a>
     <a href="#windows-service-mode">{{docs.text.0016}}</a>
+    <a href="#linux-service-mode">{{docs.text.0360}}</a>
     <a href="#kernel-driver">{{docs.text.0017}}</a>
     <a href="#building-from-source">{{docs.text.0018}}</a>
     <a href="#release-notes">{{docs.text.0019}}</a>
@@ -129,9 +131,14 @@
 </div>
 <p>
   {{docs.text.0084}}
-  <code>{{docs.fixed.0027}}</code> {{docs.text.0085}}
-  <code>{{docs.fixed.0028}}</code>{{docs.text.0086}}
-  <a href="https://github.com/9NS-org/9ns/releases">{{docs.text.0087}}</a> {{docs.text.0088}}
+  <code>{{docs.fixed.0027}}</code>{{docs.text.0085}}
+  <code>{{docs.fixed.0163}}</code>{{docs.text.0086}}
+  <code>{{docs.fixed.0028}}</code>{{docs.text.0355}}
+  <a href="https://github.com/9NS-org/9ns/releases">{{docs.text.0087}}</a>{{docs.text.0088}}
+</p>
+<p>
+  {{docs.text.0356}} <code>{{docs.fixed.0164}}</code> {{docs.text.0357}} <code>{{docs.fixed.0165}}</code>
+  {{docs.text.0358}} <a href="https://github.com/9NS-org/9ns/releases">{{docs.text.0087}}</a>{{docs.text.0359}}
 </p>
 <p>
   {{docs.text.0089}}
@@ -216,6 +223,8 @@
       <td>{{docs.text.0181}}</td></tr>
   <tr><td><code>{{docs.fixed.0068}}</code></td><td><code>{{docs.fixed.0069}}</code></td>
       <td><code>{{docs.fixed.0070}}</code>{{docs.text.0182}} <code>{{docs.fixed.0071}}</code></td></tr>
+  <tr><td><code>{{docs.fixed.0176}}</code></td><td><code>{{docs.fixed.0069}}</code></td>
+      <td>{{docs.text.0376}}</td></tr>
   <tr><td><code>{{docs.fixed.0072}}</code></td><td>{{docs.text.0183}}</td>
       <td><code>{{docs.fixed.0073}}</code> {{docs.text.0184}} <code>{{docs.fixed.0074}}</code>{{docs.text.0185}} <code>{{docs.fixed.0075}}</code></td></tr>
   <tr><td><code>{{docs.fixed.0076}}</code></td><td>{{docs.text.0186}}</td>
@@ -228,6 +237,9 @@
 <p>
   {{docs.text.0193}} <em>{{docs.text.0194}}</em> {{docs.text.0195}} <code>{{docs.fixed.0086}}</code> {{docs.text.0196}}<code>{{docs.fixed.0087}}</code>{{docs.text.0197}}<code>{{docs.fixed.0088}}</code>{{docs.text.0198}}<code>{{docs.fixed.0089}}</code>{{docs.text.0199}}<code>{{docs.fixed.0090}}</code>{{docs.text.0200}}
   <a href="https://github.com/DNSCrypt/dnscrypt-resolvers">{{docs.text.0201}}</a> {{docs.text.0202}}
+</p>
+<p>
+  {{docs.text.0374}} <code>{{docs.fixed.0175}}</code>{{docs.text.0375}}
 </p>
 <p>{{docs.text.0203}}</p>
 <pre><code>{{docs.fixed.0091}}</code></pre>
@@ -251,6 +263,11 @@
   {{docs.text.0224}} <code>{{docs.fixed.0106}}</code> {{docs.text.0225}}
 </p>
 <pre><code>{{docs.fixed.0107}}</code></pre>
+<p>
+  {{docs.text.0377}} <strong>{{docs.text.0378}}</strong> {{docs.text.0379}}
+  <code>{{docs.fixed.0094}}</code> {{docs.text.0380}} <code>{{docs.fixed.0178}}</code>
+  {{docs.text.0381}} <code>{{docs.fixed.0177}}</code>{{docs.text.0382}}
+</p>
 
 <h2 id="pools-and-relays">{{docs.text.0226}}</h2>
 <p>
@@ -321,6 +338,17 @@
   {{docs.text.0294}}
 </p>
 
+<h3 id="dns-protection">{{docs.text.0383}}</h3>
+<p>
+  {{docs.text.0384}} <strong>{{docs.text.0383}}</strong> {{docs.text.0385}}
+</p>
+<ul>
+  <li><code>{{docs.fixed.0179}}</code> {{docs.text.0386}}</li>
+  <li><code>{{docs.fixed.0180}}</code> {{docs.text.0387}} <a href="#kernel-driver">{{docs.text.0307}}</a>{{docs.text.0388}}</li>
+  <li><code>{{docs.fixed.0181}}</code> {{docs.text.0389}} <a href="#kernel-driver">{{docs.text.0307}}</a>{{docs.text.0390}}</li>
+  <li><code>{{docs.fixed.0182}}</code> {{docs.text.0391}}</li>
+</ul>
+
 <h2 id="windows-service-mode">{{docs.text.0295}}</h2>
 <p>
   {{docs.text.0296}}
@@ -336,6 +364,23 @@
 </p>
 <p>
   <code>{{docs.fixed.0145}}</code> {{docs.text.0303}} <code>{{docs.fixed.0146}}</code> {{docs.text.0304}}
+</p>
+
+<h2 id="linux-service-mode">{{docs.text.0360}}</h2>
+<p>
+  {{docs.text.0361}}
+</p>
+<pre><code>{{docs.fixed.0183}}</code></pre>
+<p>
+  {{docs.text.0362}} <code>{{docs.fixed.0167}}</code> {{docs.text.0363}} <code>{{docs.fixed.0166}}</code>
+  {{docs.text.0364}} <code>{{docs.fixed.0171}}</code>{{docs.text.0365}} <code>{{docs.fixed.0169}}</code>
+  {{docs.text.0366}} <code>{{docs.fixed.0172}}</code> {{docs.text.0367}}
+</p>
+<p>
+  {{docs.text.0368}} <code>{{docs.fixed.0168}}</code> {{docs.text.0369}} <code>{{docs.fixed.0173}}</code>{{docs.text.0370}}
+</p>
+<p>
+  {{docs.text.0371}} <code>{{docs.fixed.0170}}</code> {{docs.text.0372}} <code>{{docs.fixed.0174}}</code> {{docs.text.0373}}
 </p>
 
 <h2 id="kernel-driver">{{docs.text.0305}}</h2>
@@ -359,6 +404,13 @@
 </p>
 <pre><code>{{docs.fixed.0153}}</code></pre>
 <p>
+  {{docs.text.0397}}
+</p>
+<pre><code>{{docs.fixed.0184}}</code></pre>
+<p>
+  {{docs.text.0398}}
+</p>
+<p>
   {{docs.text.0325}}
 </p>
 <pre><code>{{docs.fixed.0154}}</code></pre>
@@ -372,6 +424,11 @@
 
 <h2 id="release-notes">{{docs.text.0329}}</h2>
 <ul>
+  <li>{{docs.text.0392}}</li>
+  <li>{{docs.text.0393}}</li>
+  <li>{{docs.text.0394}}</li>
+  <li>{{docs.text.0395}}</li>
+  <li>{{docs.text.0396}}</li>
   <li>{{docs.text.0330}}</li>
   <li>{{docs.text.0331}}</li>
   <li>{{docs.text.0332}} <code>{{docs.fixed.0157}}</code> {{docs.text.0333}} <code>{{docs.fixed.0158}}</code>
