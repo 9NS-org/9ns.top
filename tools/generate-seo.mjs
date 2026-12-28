@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const languages = JSON.parse(await readFile(resolve(root, 'locales/languages.json'), 'utf8'));
-const pages = ['home', 'pricing', 'docs', 'screenshots'];
+const pages = ['home', 'pricing', 'docs', 'screenshots', 'donate'];
 const origin = 'https://9ns.top';
 
 function route(locale, page) {

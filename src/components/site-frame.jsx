@@ -22,7 +22,7 @@ export default function SiteFrame({ locale, page, children }) {
     license: 'https://www.gnu.org/licenses/agpl-3.0.html',
     isAccessibleForFree: true,
   } : null;
-  const shortPage = page === 'pricing' || page === 'notfound';
+  const shortPage = page === 'pricing' || page === 'donate' || page === 'notfound';
   const navItems = [
     { page: 'home', href: `${homePath}#features`, key: 'site.nav.features' },
     { page: 'pricing', href: pathForLocale(locale, 'pricing'), key: 'site.nav.pricing' },
@@ -70,6 +70,7 @@ export default function SiteFrame({ locale, page, children }) {
               <a href={`${homePath}#features`}>{text('site.nav.features')}</a>
               <a href={pathForLocale(locale, 'pricing')}>{text('site.nav.pricing')}</a>
               <a href={pathForLocale(locale, 'screenshots')}>{text('site.nav.screenshots')}</a>
+              <a href={pathForLocale(locale, 'donate')}>{text('site.nav.donate')}</a>
             </nav>
             <nav className="footer-nav-group" aria-label={text('site.footer.resources')}>
               <h2>{text('site.footer.resources')}</h2>

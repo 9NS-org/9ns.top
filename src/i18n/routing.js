@@ -1,4 +1,4 @@
-const pageNames = new Set(['home', 'pricing', 'docs', 'screenshots']);
+const pageNames = new Set(['home', 'pricing', 'docs', 'screenshots', 'donate']);
 
 export function pathForLocale(locale, page = 'home') {
   const safeLocale = locale || 'en';

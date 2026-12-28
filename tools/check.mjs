@@ -7,7 +7,7 @@ import { pathForLocale } from '../src/i18n/routing.js';
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const out = join(root, 'out');
-const pages = ['home', 'pricing', 'docs', 'screenshots'];
+const pages = ['home', 'pricing', 'docs', 'screenshots', 'donate'];
 const english = JSON.parse(await readFile(join(root, 'locales/en.json'), 'utf8'));
 const expectedCodes = ['en', 'de', 'ar', 'fa', 'zh', 'ko', 'ja', 'es', 'ru', 'hi', 'ms', 'hy', 'tr', 'fr'];
 assert.deepEqual(LANGUAGES.map(({ code }) => code), expectedCodes, 'Supported locale codes and order');
@@ -142,7 +142,7 @@ for (const { code, direction } of LANGUAGES) {
     for (const key of ['home.text.0001', 'site.footer.explore', 'site.footer.resources', 'site.footer.telegram', 'site.footer.openSource', 'site.footer.license']) {
       assert.ok(footer.includes(catalog.messages[key]), `${code} ${page} renders localized footer ${key}`);
     }
-    for (const linkedPage of ['pricing', 'docs', 'screenshots']) {
+    for (const linkedPage of ['pricing', 'docs', 'screenshots', 'donate']) {
       assert.ok(footer.includes(`href="${pathForLocale(code, linkedPage)}"`), `${code} ${page} footer links to localized ${linkedPage}`);
     }
     const titleTag = html.match(/<title>([\s\S]*?)<\/title>/);
@@ -182,6 +182,11 @@ for (const { code, direction } of LANGUAGES) {
         assert.ok(html.includes(catalog.messages[key]), `${code} pricing renders localized ${key}`);
       }
       assert.ok(html.includes('href="https://github.com/9NS-org/9ns/releases"'), `${code} pricing links to verified releases`);
+      assert.match(html, /aria-labelledby="pricing-support-title"/, `${code} pricing support strip has an accessible heading`);
+      assert.ok(html.includes(`href="${pathForLocale(code, 'donate')}"`), `${code} pricing links to the localized donate page`);
+      for (const key of ['pricing.text.0020', 'pricing.text.0021', 'pricing.text.0022', 'pricing.text.0023']) {
+        assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} pricing renders localized ${key}`);
+      }
     }
 
     if (page === 'home') {
@@ -213,27 +218,55 @@ for (const { code, direction } of LANGUAGES) {
       assert.deepEqual(sectionPositions, [...sectionPositions].sort((a, b) => a - b), `${code} homepage sections render in hero/proof/features/windows/release order`);
       assert.match(html, /<figure class="proof-figure">/, `${code} homepage proof section uses figure elements`);
       assert.ok(html.includes(`href="${pathForLocale(code, 'screenshots')}"`), `${code} homepage links to localized screenshots page`);
-      for (const key of ['home.text.0057', 'home.text.0058', 'home.text.0059', 'home.text.0060', 'home.text.0061', 'home.text.0062', 'home.attr.0002', 'home.attr.0003']) {
+      for (const key of ['home.text.0057', 'home.text.0058', 'home.text.0059', 'home.text.0060', 'home.text.0062', 'home.attr.0002']) {
         assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} homepage renders localized ${key}`);
       }
-      for (const asset of ['main.png', 'Query%20Log.png']) {
+      for (const asset of ['main.png']) {
         const proofImage = (html.match(new RegExp(`<img\\b[^>]*src="/screenshot/${asset}"[^>]*>`)) ?? [])[0];
         assert.ok(proofImage, `${code} homepage proof image ${asset} is present`);
         const proofAttrs = parseAttributes(proofImage);
         assert.equal(proofAttrs.loading, 'lazy', `${code} homepage proof image ${asset} loads lazily`);
         assert.equal(proofAttrs.decoding, 'async', `${code} homepage proof image ${asset} decodes async`);
       }
+      const closingSection = html.match(/<section\b[^>]*class="[^"]*\bclosing-section\b[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
+      assert.ok(closingSection, `${code} homepage renders the closing section`);
+      assert.ok(closingSection.includes('href="https://sourceforge.net/p/dns-client-proxy-9ns/"'), `${code} homepage closing section links to SourceForge`);
+      assert.ok(closingSection.includes('src="https://sourceforge.net/sflogo.php?type=17&amp;group_id=4182495"'), `${code} homepage closing section shows the SourceForge badge`);
+      assert.ok(closingSection.includes('href="https://twelve.tools"'), `${code} homepage closing section links to Twelve Tools`);
+      assert.ok(closingSection.includes('src="https://twelve.tools/badge0-white.svg"'), `${code} homepage closing section shows the Twelve Tools badge`);
+      assert.ok(closingSection.includes('href="https://findtop.tools/projects/9ns?utm_source=badge"'), `${code} homepage closing section links to Find Top Tools`);
+      assert.ok(closingSection.includes('src="https://findtop.tools/findtoptools/images/badges/featured-on-light.svg"'), `${code} homepage closing section shows the Find Top Tools badge`);
     } else {
       assert.ok(!html.includes('application/ld+json'), `${code} ${page} does not receive mismatched homepage SoftwareApplication schema`);
     }
 
+    if (page === 'donate') {
+      assert.match(html, /class="[^"]*\bdonate-page\b/, `${code} donate page uses the donate layout`);
+      assert.match(html, /aria-labelledby="donate-title"/, `${code} donate card has an accessible heading`);
+      for (const key of ['donate.text.0001', 'donate.text.0002', 'donate.text.0003', 'donate.text.0004', 'donate.text.0005', 'donate.text.0006', 'donate.text.0007', 'donate.text.0008']) {
+        assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} donate renders localized ${key}`);
+      }
+      const address = catalog.messages['donate.fixed.0001'];
+      assert.equal(address, 'bc1qe0fg8qsc6n7ffke22qz38727e0nxnersq0en2u', `${code} donate keeps the canonical BTC address`);
+      assert.ok(html.includes(`<code class="donate-address">${address}</code>`), `${code} donate page renders the BTC address as selectable text`);
+      assert.ok(!html.includes(`href="${address}"`), `${code} donate page does not link the BTC address`);
+      const qrTag = (html.match(/<img\b[^>]*src="\/assets\/btc-qr\.svg"[^>]*>/) ?? [])[0];
+      assert.ok(qrTag, `${code} donate page shows the BTC QR code`);
+      assert.equal(parseAttributes(qrTag).alt, catalog.messages['donate.attr.0001'], `${code} donate QR code alt text is localized`);
+      assert.equal(parseAttributes(qrTag).width, '160', `${code} donate QR code has a fixed width`);
+    }
+
     if (page === 'screenshots') {
-      for (const asset of ['main.png', 'First%20Start%20Wizard.png', 'Query%20Log.png', 'DNS%20Query%20Inspector.png', 'Add%20DNS%20Server.png', 'Add%20DNS%20Server%20Pool.png', 'Add%20Routing%20Rule.png', 'Public%20DNS%20Resolvers%20%26%20Anonymized%20Relays%20Browser.png', 'Setting-General.png', 'Setting-DNS.png', 'Setting-Proxies.png', 'Setting-Windows%20Service.png']) {
+      const shown = ['main.png', 'First%20Start%20Wizard.png', 'Create%20DNS%20Server.png', 'Add%20DNS%20Server.png', 'Personal%20DNS%20Servers.png', 'DNS%20Checker.png', 'Pools.png', 'Add%20DNS%20Server%20Pool.png', 'Rules.png', 'Add%20Routing%20Rule.png', 'Public%20DNS%20Resolvers%20%26%20Anonymized%20Relays%20Browser.png', 'DNS%20Query%20Inspector.png', 'System%20Log.png', 'Setting-General.png', 'Setting%20-%20DNS%20Server.png'];
+      assert.equal(html.match(/<figure class="screenshot-card">/g)?.length, shown.length, `${code} screenshots page renders one card per screenshot`);
+      for (const asset of shown) {
         assert.ok(html.includes(`src="/screenshot/${asset}"`), `${code} screenshots page shows ${asset}`);
       }
-      for (const asset of ['rules.png', 'servers%26pools.png', 'setting.png', 'logs.png', 'Add%20DNS%20Server.jpg', 'Add%20DNS%20Server%20Poll.jpg', 'DNS%20Query%20Inspector%20HEX.png', 'Public%20Resolver%20and%20Realy.jpg']) {
+      for (const asset of ['Query%20Log.png', 'Setting-DNS.png', 'Setting-Proxies.png', 'Setting-Windows%20Service.png', 'rules.png', 'servers%26pools.png', 'setting.png', 'logs.png', 'Add%20DNS%20Server.jpg', 'Add%20DNS%20Server%20Poll.jpg', 'DNS%20Query%20Inspector%20HEX.png', 'Public%20Resolver%20and%20Realy.jpg']) {
         assert.ok(!html.includes(asset), `${code} screenshots page drops the retired ${asset}`);
       }
+      const cardCount = html.split('class="screenshot-image-link"').length - 1;
+      assert.equal(cardCount, shown.length, `${code} screenshots page links every card to its full-size image`);
     }
 
     if (code !== 'en') {
@@ -243,12 +276,12 @@ for (const { code, direction } of LANGUAGES) {
   }
 }
 
-for (const page of ['home', 'pricing', 'docs', 'screenshots']) {
+for (const page of ['home', 'pricing', 'docs', 'screenshots', 'donate']) {
   const template = await readFile(join(root, `content/templates/${page}.html`), 'utf8');
   const rawText = template.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '').replace(/\{\{[A-Za-z0-9_.-]+\}\}/g, '').replace(/\s/g, '');
   assert.equal(rawText, '', `${page} template must keep all visible copy in catalogs`);
 }
-for (const asset of ['9ns-nodes.svg', '9ns-wordmark-light.svg', 'batman.gif', 'dns-9ns.jpg', 'site.css']) {
+for (const asset of ['9ns-nodes.svg', '9ns-wordmark-light.svg', 'batman.gif', 'dns-9ns.jpg', 'site.css', 'btc-qr.svg']) {
   assert.ok(relativeOutputs.has(`assets/${asset}`), `Exported asset ${asset}`);
 }
 for (const file of ['sitemap.xml', 'robots.txt', '404.html']) assert.ok(relativeOutputs.has(file), `Exported ${file}`);

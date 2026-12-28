@@ -26,7 +26,7 @@ function localizeHref(value, locale) {
   if (/^\/(assets|screenshot|favicon\.ico)(\/|$)/i.test(value)) return value;
   if (value === '/') return `/${locale}/`;
   if (value.startsWith('/#')) return `/${locale}/${value.slice(1)}`;
-  if (/^\/(pricing|docs|screenshots)(\/|#|\?|$)/.test(value)) return `/${locale}${value}`;
+  if (/^\/(pricing|docs|screenshots|donate)(\/|#|\?|$)/.test(value)) return `/${locale}${value}`;
   return value;
 }
 

@@ -52,7 +52,7 @@ try {
   }
   assert.ok(ready, 'Local Wrangler did not start within 30 seconds');
 
-  const pages = ['home', 'pricing', 'docs', 'screenshots'];
+  const pages = ['home', 'pricing', 'docs', 'screenshots', 'donate'];
   for (const { code } of LANGUAGES) {
     for (const page of pages) {
       const path = pathForLocale(code, page);
@@ -73,16 +73,19 @@ try {
     ['/assets/batman.gif', 'assets/batman.gif', 'image/gif'],
     ['/screenshot/main.png', 'screenshot/main.png', 'image/png'],
     ['/screenshot/First%20Start%20Wizard.png', 'screenshot/First Start Wizard.png', 'image/png'],
-    ['/screenshot/Query%20Log.png', 'screenshot/Query Log.png', 'image/png'],
-    ['/screenshot/DNS%20Query%20Inspector.png', 'screenshot/DNS Query Inspector.png', 'image/png'],
+    ['/screenshot/Create%20DNS%20Server.png', 'screenshot/Create DNS Server.png', 'image/png'],
     ['/screenshot/Add%20DNS%20Server.png', 'screenshot/Add DNS Server.png', 'image/png'],
+    ['/screenshot/Personal%20DNS%20Servers.png', 'screenshot/Personal DNS Servers.png', 'image/png'],
+    ['/screenshot/DNS%20Checker.png', 'screenshot/DNS Checker.png', 'image/png'],
+    ['/screenshot/Pools.png', 'screenshot/Pools.png', 'image/png'],
     ['/screenshot/Add%20DNS%20Server%20Pool.png', 'screenshot/Add DNS Server Pool.png', 'image/png'],
+    ['/screenshot/Rules.png', 'screenshot/Rules.png', 'image/png'],
     ['/screenshot/Add%20Routing%20Rule.png', 'screenshot/Add Routing Rule.png', 'image/png'],
     ['/screenshot/Public%20DNS%20Resolvers%20%26%20Anonymized%20Relays%20Browser.png', 'screenshot/Public DNS Resolvers & Anonymized Relays Browser.png', 'image/png'],
+    ['/screenshot/DNS%20Query%20Inspector.png', 'screenshot/DNS Query Inspector.png', 'image/png'],
+    ['/screenshot/System%20Log.png', 'screenshot/System Log.png', 'image/png'],
     ['/screenshot/Setting-General.png', 'screenshot/Setting-General.png', 'image/png'],
-    ['/screenshot/Setting-DNS.png', 'screenshot/Setting-DNS.png', 'image/png'],
-    ['/screenshot/Setting-Proxies.png', 'screenshot/Setting-Proxies.png', 'image/png'],
-    ['/screenshot/Setting-Windows%20Service.png', 'screenshot/Setting-Windows Service.png', 'image/png'],
+    ['/screenshot/Setting%20-%20DNS%20Server.png', 'screenshot/Setting - DNS Server.png', 'image/png'],
     ['/robots.txt', 'robots.txt', 'text/plain'],
     ['/sitemap.xml', 'sitemap.xml', 'xml'],
   ];
