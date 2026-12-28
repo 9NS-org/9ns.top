@@ -56,13 +56,12 @@ for (const { code, direction } of LANGUAGES) {
   assert.equal(catalog.direction, direction, `${code} direction`);
   assert.deepEqual(Object.keys(catalog.messages).sort(), Object.keys(english.messages).sort(), `${code} message keys`);
   assert.deepEqual(catalog.fixedMessages, english.fixedMessages, `${code} fixed message key list`);
-  assert.match(catalog.messages['home.text.0055'], /9NS 1\.5\.4/, `${code} homepage shows the current version`);
-  for (const key of ['docs.text.0019', 'docs.text.0329']) {
-    assert.match(catalog.messages[key], /1\.5\.4/, `${code} ${key} shows the current version`);
+  for (const key of ['home.text.0055', 'docs.text.0019', 'docs.text.0329', 'docs.fixed.0027', 'docs.fixed.0033', 'docs.fixed.0163', 'docs.fixed.0164']) {
+    assert.match(catalog.messages[key], /1\.5\.7/, `${code} ${key} shows the current version`);
   }
-  for (const key of ['docs.fixed.0027', 'docs.fixed.0033']) {
-    assert.match(catalog.messages[key], /1\.5\.4/, `${code} ${key} uses the current installer`);
-  }
+  assert.equal(catalog.messages['docs.fixed.0165'], '9ns-1.5.7-1.x86_64.rpm');
+  assert.match(catalog.messages['docs.text.0089'], /Customize/);
+  assert.match(catalog.messages['home.text.0056'], /SSH.*CSV/);
   for (const key of english.fixedMessages) {
     assert.equal(catalog.messages[key], english.messages[key], `${code} invariant value ${key}`);
   }
@@ -72,7 +71,7 @@ for (const { code, direction } of LANGUAGES) {
   }
 }
 
-assert.match(english.messages['home.text.0056'], /three-destination sidebar/, 'English 1.5.4 release note mentions the sidebar rework');
+assert.match(english.messages['home.text.0056'], /Personal DNS Servers.*DNS Checker/, 'release note names both sidebar tools');
 assert.match(english.messages['docs.text.0151'], /three destinations/, 'docs says three navigation destinations');
 assert.equal(english.messages['docs.fixed.0063'], 'Ctrl+6', 'docs uses Ctrl+6 as the last tab shortcut');
 assert.match(english.messages['docs.text.0164'], /General, DNS, Proxies and Windows Service tabs/, 'docs describes Settings tabs');
@@ -87,7 +86,7 @@ assert.match(english.messages['docs.text.0392'], /1\.5\.4/, 'release notes menti
   assert.match(english.messages['docs.text.0360'], /Linux Service Mode/, 'docs document the Linux service');
   assert.match(english.messages['docs.text.0375'], /payload size/, 'docs document per-upstream EDNS options');
 assert.match(english.messages['docs.text.0336'], /1\.2\.3/, 'release notes mention 1.2.3');
-assert.match(english.messages['docs.text.0089'], /Typical/, 'installation docs describe Typical and Custom setup');
+assert.match(english.messages['docs.interpret'], /PTR/, 'DNS Checker explains reverse lookups');
 
 function allFiles(directory) {
   return readdir(directory, { withFileTypes: true }).then(async (entries) => {
@@ -121,7 +120,20 @@ for (const { code, direction } of LANGUAGES) {
     const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0];
     assert.ok(header, `${code} ${page} renders the site header`);
     assert.ok(!header.includes(`href="${pathForLocale(code, 'screenshots')}"`), `${code} ${page} header omits Screenshots`);
+    if (['home', 'docs', 'screenshots'].includes(page)) {
+      for (const id of ['personal-dns-servers', 'dns-checker']) {
+        const path = page === 'docs' ? '' : pathForLocale(code, 'docs');
+        assert.ok(html.includes(`href="${path}#${id}"`), `${code} ${page} links to ${id}`);
+        if (page === 'docs') {
+          assert.ok(html.includes(`id="${id}"`), `${code} missing guide ${id}`);
+          assert.equal(html.split(`href="#${id}"`).length - 1, 2, `${code} both navigation menus link to ${id}`);
+        }
+      }
+    }
     if (page === 'docs') {
+      for (const key of ['docs.verifyKey', 'docs.tunnel', 'docs.records', 'docs.manifest']) {
+        assert.ok(decodeHtml(html).includes(catalog.messages[key]), `${code} renders ${key}`);
+      }
       const pageContent = html.slice(html.indexOf('</header>'), html.indexOf('<footer'));
       const screenshotsLink = `href="${pathForLocale(code, 'screenshots')}"`;
       assert.equal(pageContent.split(screenshotsLink).length - 1, 2, `${code} Docs exposes Screenshots in desktop and mobile navigation`);

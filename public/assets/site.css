@@ -845,7 +845,8 @@ body { background: #f8fafb; color: var(--ink); }
 .proof-more { margin-top: 26px; }
 .proof-more .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 .release-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; margin-block: 8px 40px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-.release-note .eyebrow { margin-bottom: 0; white-space: nowrap; }
+.release-note .eyebrow { margin-bottom: 0; }
+.release-note .text-link { display: inline-block; margin-block-start: 8px; margin-inline-end: 1.25rem; }
 .release-note p:last-child { margin-bottom: 0; color: var(--muted); font-size: .94rem; flex: 1 1 320px; }
 .detail-list a { display: inline-flex; align-items: center; min-height: 44px; }
 .feature a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
